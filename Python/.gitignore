@@ -20,7 +20,6 @@ venv/
 ENV/
 env.bak/
 venv.bak/
-.python-version
 pip-selfcheck.json
 
 # Distribution / packaging

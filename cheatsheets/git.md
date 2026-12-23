@@ -93,6 +93,16 @@ icone: git
 ~ git merge <NOME_BRANCH> # Unir a nova branch com a main
 ```
 
+### Atualizar a branch com rebase
+
+Não use em branch que outra pessoa também usa.
+
+```bash
+~ git fetch origin && git rebase origin/main # Põe seus commits por cima da main atual
+~ git add <NOME_ARQUIVO> && git rebase --continue # Segue depois de resolver um conflito
+~ git rebase --abort # Desiste e volta ao estado anterior
+```
+
 ### Histórico de commits (log)
 
 ```bash
@@ -143,4 +153,14 @@ icone: git
 
 ~ git push origin <NOME_VERSAO> # Subir uma tag
 ~ git push origin --tags # Subir todas as tags
+```
+
+### Pull request pelo terminal
+
+Precisa do [GitHub CLI](https://cli.github.com).
+
+```bash
+~ gh auth login # Entra na sua conta
+~ gh pr create # Abre um pull request da branch atual
+~ gh pr checkout <NUMERO> # Baixa a branch de um pull request
 ```

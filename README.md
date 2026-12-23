@@ -1,36 +1,36 @@
 # Cola
 
-Site pessoal de consulta rápida: comandos que copio com um clique, o roteiro de estudos para AI/MLOps Architect e prompts com campos para preencher.
+Colas das ferramentas que uso, com cópia em um clique, e prompts de estudo prontos para preencher.
 
 Tudo vem dos arquivos `.md` deste repositório. Um push na `main` publica o site no GitHub Pages.
 
-## Adicionar um cheatsheet
+## Adicionar uma ferramenta
 
-Crie `cheatsheets/nome-do-guia.md`. O nome do arquivo vira o endereço da página.
+Crie `cheatsheets/nome-da-ferramenta.md`. O nome do arquivo vira o endereço da página.
 
 ````md
 ---
-titulo: "Redis"
+titulo: "SQLite"
 descricao: "Comandos do dia a dia."
-categoria: Ferramentas
-ordem: 25
+icone: sqlite
 ---
 
 ## Básico
 
-### Conectar e consultar
+### Abrir e consultar
 
 ```bash
-~ redis-cli               # Abre o terminal do Redis
-~ redis-cli get <CHAVE>   # Lê uma chave
+~ sqlite3 <ARQUIVO>.db    # Abre o banco
+~ .tables                 # Lista as tabelas
 ```
 ````
 
 - `##` é um grupo e `###` é um card.
-- Cada linha com `~ ` em um bloco `bash` ou `powershell` vira um comando copiável. O texto depois de ` # ` vira a descrição e não é copiado.
-- Blocos de outras linguagens, ou `bash` sem `~ `, são copiados inteiros.
+- Cada linha com `~ ` em um bloco de código vira um comando copiável. O texto depois de ` # ` vira a descrição e não é copiado.
+- Blocos sem `~ ` são copiados inteiros.
 - Listas, tabelas e textos aparecem normalmente no card.
-- Uma `categoria` nova cria uma seção nova. `ordem` define a posição.
+- `icone` é o nome da ferramenta em [simpleicons.org](https://simpleicons.org), em minúsculas e sem espaços. Sem essa linha, a miniatura mostra as iniciais.
+- As ferramentas aparecem em ordem alfabética.
 
 ## Adicionar um prompt
 
@@ -65,10 +65,6 @@ Idioma: [= português]
 O mesmo nome em vários lugares é um campo só. Em blocos sob um título que começa com "Instruções", os colchetes ficam como texto.
 
 Arquivos que começam com `_` não entram nas listas. O `prompts/_como-usar.md` é o texto da página de prompts.
-
-## Marcar o progresso
-
-Na tabela "Progresso" do módulo, troque 📍 por ✅ e marque 📍 na semana seguinte. O "Estou em" e a contagem do site se atualizam sozinhos.
 
 ## Rodar no computador
 

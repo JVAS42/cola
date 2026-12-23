@@ -12,6 +12,7 @@ ordem: 10
 ~ git init
 ~ git add . # Adicionar todos os arquivos modificados
 ~ git add <NOME_ARQUIVO> # Adicionar o arquivo modificado
+~ git commit -m "<MENSAGEM>" # O push exige ao menos um commit
 ~ git branch -M main
 ~ git remote add origin <HTTPS> || ~ git remote add origin <SSH>
 ~ git push -u origin main # Primeiro envio: vincula a branch ao remoto

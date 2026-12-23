@@ -72,7 +72,7 @@ ordem: 10
 
 ~ git push origin <NOME_BRANCH> # Subir alterações dessa branch
 
-~ git release main # Atualiza a branch com versão mais atualizada da `main`
+~ git merge main # Traz para a branch atual as mudanças da main
 ```
 
 ### Excluir uma branch

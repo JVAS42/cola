@@ -1,33 +1,13 @@
-<h1 align="center"> Módulo 2 · Engenharia de Software & Bases de Dados 🧱 </h1>
-
-<p align="center"> <a href="../README.md">⬅ Índice</a> · 📅 Semana 9/2027 a 26/2027 · 📚 Código Limpo </p>
-
-✅ estudado · 📍 estou aqui · ⬜ a estudar
-
-| ✔ | Semana | Assunto | Inglês |
-|---|--------|---------|--------|
-| ⬜ | 9/2027 | POO I | CIMV 7 |
-| ⬜ | 10/2027 | POO II | |
-| ⬜ | 11/2027 | Design & Código Limpo | |
-| ⬜ | 12/2027 | Testes & TDD | CIMV 8 |
-| ⬜ | 13/2027 | Git Avançado & Colaboração | |
-| ⬜ | 14/2027 | Complexidade, Busca & Ordenação | |
-| ⬜ | 15/2027 | Pilhas, Filas, Listas & Hash | CIMV 9 |
-| ⬜ | 16/2027 | Recursão, Árvores & Heaps | |
-| ⬜ | 17/2027 | Grafos & Programação Dinâmica | |
-| ⬜ | 18/2027 | Buffer: prática de algoritmos | CIMV 10 |
-| ⬜ | 19/2027 | Modelagem & Normalização | |
-| ⬜ | 20/2027 | DML & Consultas | |
-| ⬜ | 21/2027 | Agregações & JOINs | CIMV 11 |
-| ⬜ | 22/2027 | Subqueries, CTEs & Window Functions | |
-| ⬜ | 23/2027 | Índices, Transações, ACID & CAP | |
-| ⬜ | 24–26/2027 | Projeto: SQL & Python | CIMV 12 (sem. 24) |
-
+---
+titulo: "Módulo 2: Engenharia de Software e Bancos de Dados"
+descricao: "POO, código limpo, testes, algoritmos e SQL."
+categoria: Roteiro de estudos
+ordem: 102
 ---
 
-<h2 align="center"> Parte 1: POO, Código Limpo & Testes </h2>
+## Parte 1: POO, Código Limpo & Testes
 
-<h3 align="center"> POO I </h3>
+### POO I
 
 ```python
 🔴🟡🟢
@@ -47,7 +27,7 @@ class Conta:
         self._saldo += valor
 ```
 
-<h3 align="center"> POO II </h3>
+### POO II
 
 ```python
 🔴🟡🟢
@@ -75,23 +55,23 @@ class Voa(Protocol):                   # "tipagem pato" verificável
 # Polimorfismo: mesma chamada, comportamentos diferentes
 ```
 
-<h3 align="center"> Design & Código Limpo </h3>
+### Design & Código Limpo
+
+- **S:** uma classe, um motivo para mudar
+- **O:** aberto para extensão, fechado para modificação
+- **L:** a filha substitui a mãe sem quebrar nada
+- **I:** interfaces pequenas e específicas
+- **D:** dependa de abstrações, não de implementações
+- DRY não repita · KISS mantenha simples · YAGNI não faça antes de precisar
+- Cheiros: função longa, muitos parâmetros, código duplicado, número mágico
 
 ```bash
 🔴🟡🟢
-S  Uma classe, um motivo para mudar
-O  Aberto para extensão, fechado para modificação
-L  A filha substitui a mãe sem quebrar nada
-I  Interfaces pequenas e específicas
-D  Dependa de abstrações, não de implementações
-DRY não repita · KISS mantenha simples · YAGNI não faça antes de precisar
-Cheiros: função longa, muitos parâmetros, código duplicado, número mágico
-
 ~ ruff check . --fix    # Linter
 ~ ruff format .         # Formatador
 ```
 
-<h3 align="center"> Testes & TDD </h3>
+### Testes & TDD
 
 ```python
 🔴🟡🟢
@@ -112,7 +92,7 @@ def test_deposito_invalido(conta, valor):
 # pytest -q          (roda)     pytest --cov=.   (cobertura, plugin pytest-cov)
 ```
 
-<h3 align="center"> Git Avançado & Colaboração </h3>
+### Git Avançado & Colaboração
 
 ```bash
 🔴🟡🟢
@@ -122,13 +102,14 @@ def test_deposito_invalido(conta, valor):
 ~ git add <ARQ> && git rebase --continue       # Depois de resolver conflito
 ~ git rebase --abort                 # Desistir
 ~ gh pr create                       # Abrir Pull Request
-Commits: feat: · fix: · docs: · refactor: · test: · chore:
-Regra: não faça rebase em branch que outra pessoa usa
 ```
 
-<h2 align="center"> Parte 2: Estruturas de Dados & Algoritmos </h2>
+- Commits: feat: · fix: · docs: · refactor: · test: · chore:
+- Regra: não faça rebase em branch que outra pessoa usa
 
-<h3 align="center"> Complexidade, Busca & Ordenação </h3>
+## Parte 2: Estruturas de Dados & Algoritmos
+
+### Complexidade, Busca & Ordenação
 
 ```python
 🔴🟡🟢
@@ -147,7 +128,7 @@ def busca_binaria(v, alvo):          # exige lista ORDENADA, O(log n)
 # Dois ponteiros: um em cada ponta (ou rápido/lento) evita laço dentro de laço
 ```
 
-<h3 align="center"> Pilhas, Filas, Listas Ligadas & Hash </h3>
+### Pilhas, Filas, Listas Ligadas & Hash
 
 ```python
 🔴🟡🟢
@@ -165,7 +146,7 @@ for i, x in enumerate(nums):                      # ex.: two sum
     vistos[x] = i
 ```
 
-<h3 align="center"> Recursão, Árvores & Heaps </h3>
+### Recursão, Árvores & Heaps
 
 ```python
 🔴🟡🟢
@@ -182,7 +163,7 @@ import heapq                      # min-heap (fila de prioridade)
 h = []; heapq.heappush(h, 3); heapq.heappop(h)    # O(log n)
 ```
 
-<h3 align="center"> Grafos & Programação Dinâmica </h3>
+### Grafos & Programação Dinâmica
 
 ```python
 🔴🟡🟢
@@ -207,19 +188,16 @@ def fib(n): return n if n < 2 else fib(n-1) + fib(n-2)
 # Tabulação (bottom-up): preenche do menor para o maior
 ```
 
-<h3 align="center"> Buffer: prática de algoritmos </h3>
+### Buffer: prática de algoritmos
 
-```bash
-🔴🟡🟢
-Meta: 15 a 20 desafios (LeetCode / HackerRank), agrupados por padrão
-Hash map · Dois ponteiros · Janela deslizante · Pilha · Busca binária
-BFS/DFS · Backtracking · Heap · Programação dinâmica
-Método: entender -> exemplo à mão -> força bruta -> otimizar -> testar bordas
-```
+- Meta: 15 a 20 desafios (LeetCode / HackerRank), agrupados por padrão
+- Hash map · Dois ponteiros · Janela deslizante · Pilha · Busca binária
+- BFS/DFS · Backtracking · Heap · Programação dinâmica
+- Método: entender -> exemplo à mão -> força bruta -> otimizar -> testar bordas
 
-<h2 align="center"> Parte 3: Bancos Relacionais & SQL </h2>
+## Parte 3: Bancos Relacionais & SQL
 
-<h3 align="center"> Modelagem & Normalização </h3>
+### Modelagem & Normalização
 
 ```sql
 🔴🟡🟢
@@ -238,7 +216,7 @@ ALTER TABLE despesa ADD COLUMN categoria TEXT;
 DROP TABLE despesa;   -- apaga a tabela e os dados
 ```
 
-<h3 align="center"> DML & Consultas </h3>
+### DML & Consultas
 
 ```sql
 🔴🟡🟢
@@ -254,7 +232,7 @@ LIMIT 10;
 -- LIKE 'a%' · IN (1,2) · AND/OR/NOT · DISTINCT
 ```
 
-<h3 align="center"> Agregações & JOINs </h3>
+### Agregações & JOINs
 
 ```sql
 🔴🟡🟢
@@ -269,7 +247,7 @@ HAVING SUM(d.valor) > 100;                     -- filtra o grupo
 -- Self join: a tabela com ela mesma (funcionário x gerente)
 ```
 
-<h3 align="center"> Subqueries, CTEs, Views & Window Functions </h3>
+### Subqueries, CTEs, Views & Window Functions
 
 ```sql
 🔴🟡🟢
@@ -287,7 +265,7 @@ CREATE VIEW v_total AS SELECT usuario_id, SUM(valor) FROM despesa GROUP BY 1;
 -- Subconsulta correlacionada: usa a linha de fora (roda por linha)
 ```
 
-<h3 align="center"> Índices, Transações, ACID & CAP </h3>
+### Índices, Transações, ACID & CAP
 
 ```sql
 🔴🟡🟢
@@ -305,9 +283,32 @@ COMMIT;   -- ou ROLLBACK;
 -- CAP: durante uma partição de rede, escolha Consistência ou Disponibilidade
 ```
 
----
-
-<h3 align="center"> 🛠️ Projetos </h3>
+## Projetos
 
 - **Prático:** banco Chinook: mapear o modelo relacional, 20 consultas (JOIN, CTE, window functions), camada de acesso orientada a objetos (Repository), testes com pytest e relatório em CLI.
 - **Integrador:** Querying with SQL & Python (roadmap.sh, adaptado).
+
+## Progresso
+
+Semana 9/2027 a 26/2027. Livro: Código Limpo.
+
+✅ estudado, 📍 estou aqui, ⬜ a estudar.
+
+| ✔ | Semana | Assunto | Inglês |
+|---|--------|---------|--------|
+| ⬜ | 9/2027 | POO I | CIMV 7 |
+| ⬜ | 10/2027 | POO II | |
+| ⬜ | 11/2027 | Design & Código Limpo | |
+| ⬜ | 12/2027 | Testes & TDD | CIMV 8 |
+| ⬜ | 13/2027 | Git Avançado & Colaboração | |
+| ⬜ | 14/2027 | Complexidade, Busca & Ordenação | |
+| ⬜ | 15/2027 | Pilhas, Filas, Listas & Hash | CIMV 9 |
+| ⬜ | 16/2027 | Recursão, Árvores & Heaps | |
+| ⬜ | 17/2027 | Grafos & Programação Dinâmica | |
+| ⬜ | 18/2027 | Buffer: prática de algoritmos | CIMV 10 |
+| ⬜ | 19/2027 | Modelagem & Normalização | |
+| ⬜ | 20/2027 | DML & Consultas | |
+| ⬜ | 21/2027 | Agregações & JOINs | CIMV 11 |
+| ⬜ | 22/2027 | Subqueries, CTEs & Window Functions | |
+| ⬜ | 23/2027 | Índices, Transações, ACID & CAP | |
+| ⬜ | 24–26/2027 | Projeto: SQL & Python | CIMV 12 (sem. 24) |

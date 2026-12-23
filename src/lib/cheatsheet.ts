@@ -90,14 +90,3 @@ export function lerGuia(md: string): Grupo[] {
   fecharTexto();
   return grupos.filter((g) => g.cartoes.length);
 }
-
-/** Lê a tabela de progresso (✅, 📍, ⬜) dos módulos do roteiro. */
-export function lerProgresso(md: string) {
-  const linhas = [...md.matchAll(/^\| (✅|📍|⬜) \|[^|]*\| ([^|]+) \|/gmu)];
-  if (!linhas.length) return undefined;
-  return {
-    total: linhas.length,
-    feitos: linhas.filter((l) => l[1] === '✅').length,
-    atual: linhas.find((l) => l[1] === '📍')?.[2].trim(),
-  };
-}

@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { lerGuia, lerProgresso } from './cheatsheet';
+import { lerGuia } from './cheatsheet';
 import { paraHtml, type Pasta } from './markdown';
 
 /** Endereço de base do site, sempre com barra no fim. */
@@ -13,10 +13,7 @@ export async function listarGuias() {
   return entradas.map(({ id, data, body = '' }) => {
     const grupos = lerGuia(body);
     const cartoes = grupos.flatMap((g) => g.cartoes);
-    const url = `${RAIZ}cheatsheets/${id}/`;
-    const progresso = lerProgresso(body);
-    const cartaoAtual = cartoes.find((c) => c.titulo === progresso?.atual);
-    return { id, ...data, url, grupos, cartoes, progresso, urlAtual: cartaoAtual && `${url}#${cartaoAtual.id}` };
+    return { id, ...data, url: `${RAIZ}cheatsheets/${id}/`, grupos, cartoes };
   });
 }
 export type Guia = Awaited<ReturnType<typeof listarGuias>>[number];

@@ -5,13 +5,10 @@ import { listarGuias, listarPrompts, porCategoria } from '@/lib/site';
 
 const guias = await listarGuias();
 const prompts = await listarPrompts();
-const estudando = guias.find((g) => g.progresso?.atual);
-const rodape = ({ progresso, cartoes }: (typeof guias)[number]) =>
-  progresso ? `${progresso.feitos} de ${progresso.total} estudados` : `${cartoes.length} tópicos`;
 const secoes = [
   ...porCategoria(guias).map(([nome, itens]) => ({
     nome,
-    itens: itens.map((g) => ({ href: g.url, titulo: g.titulo, descricao: g.descricao, rodape: rodape(g) })),
+    itens: itens.map((g) => ({ href: g.url, titulo: g.titulo, descricao: g.descricao, rodape: `${g.cartoes.length} tópicos` })),
   })),
   {
     nome: 'Prompts',
@@ -22,19 +19,6 @@ const secoes = [
 
 <Layout descricao="Comandos para copiar e prompts para preencher.">
   <h1>Comandos para copiar, prompts para preencher</h1>
-  {
-    estudando?.progresso && (
-      <p class="mt-2 text-descricao">
-        Estou em:{' '}
-        <a
-          href={estudando.urlAtual ?? estudando.url}
-          class="text-foreground underline decoration-border-hover underline-offset-3 hover:decoration-current"
-        >
-          {estudando.progresso.atual}
-        </a>
-      </p>
-    )
-  }
   {
     secoes.map(({ nome, itens }) => (
       <section class="mt-8">

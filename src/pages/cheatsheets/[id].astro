@@ -8,31 +8,11 @@ export async function getStaticPaths() {
 }
 type Props = { guia: Guia };
 const { guia } = Astro.props;
-const { progresso, urlAtual } = guia;
 ---
 
 <Layout titulo={guia.titulo} descricao={guia.descricao}>
   <h1>{guia.titulo}</h1>
   <p class="mt-1 text-descricao">{guia.descricao}</p>
-  {
-    progresso && (
-      <p class="mt-2 text-[13px] text-descricao tabular-nums">
-        {progresso.feitos} de {progresso.total} estudados
-        {progresso.atual && (
-          <>
-            . Estou em:{' '}
-            {urlAtual ? (
-              <a href={urlAtual} class="text-foreground underline decoration-border-hover underline-offset-3 hover:decoration-current">
-                {progresso.atual}
-              </a>
-            ) : (
-              progresso.atual
-            )}
-          </>
-        )}
-      </p>
-    )
-  }
   {
     guia.grupos.map((grupo) => {
       const repete = grupo.cartoes.length === 1 && grupo.cartoes[0].titulo === grupo.titulo;

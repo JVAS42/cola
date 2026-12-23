@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
-import { lerGuia, lerProgresso } from './cheatsheet.ts';
+import { lerGuia } from './cheatsheet.ts';
 
 const comandos = (corpo: string) => {
   const bloco = lerGuia(`## G\n\n\`\`\`bash\n${corpo}\n\`\`\``)[0].cartoes[0].blocos[0];
@@ -40,12 +40,6 @@ test('código que não é comando fica inteiro', () => {
 test('títulos repetidos recebem ids diferentes', () => {
   const ids = lerGuia('## A\n### Criação\na\n### Criação\nb')[0].cartoes.map((c) => c.id);
   assert.deepEqual(ids, ['criacao', 'criacao-2']);
-});
-
-test('conta o progresso do roteiro', () => {
-  const md = '| ✅ | 1/27 | A | |\n| 📍 | 2/27 | B & C | |\n| ⬜ | 3/27 | D | |';
-  assert.deepEqual(lerProgresso(md), { total: 3, feitos: 1, atual: 'B & C' });
-  assert.equal(lerProgresso('sem tabela'), undefined);
 });
 
 for (const arquivo of readdirSync('cheatsheets')) {

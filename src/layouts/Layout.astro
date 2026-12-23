@@ -1,0 +1,148 @@
+---
+import '@/styles/global.css';
+import Busca from '@/components/Busca.tsx';
+import Logo from '@/components/Logo.astro';
+import MenuMovel from '@/components/MenuMovel.tsx';
+import Navegacao from '@/components/Navegacao.astro';
+import { RAIZ } from '@/lib/site';
+
+interface Props {
+  titulo?: string;
+  descricao: string;
+}
+const { titulo, descricao } = Astro.props;
+const promptsAtivo = Astro.url.pathname.startsWith(`${RAIZ}prompts/`);
+---
+
+<!doctype html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo ? `${titulo} | Cola` : 'Cola'}</title>
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#09090b" />
+    <link rel="icon" type="image/svg+xml" href={`${RAIZ}favicon.svg`} />
+    <script is:inline>
+      // Antes da primeira pintura, para a página não piscar no tema errado.
+      function aplicarTema(claro) {
+        document.documentElement.classList.toggle('dark', !claro);
+        document.querySelector('meta[name="theme-color"]').content = claro ? '#fafafa' : '#09090b';
+      }
+      try {
+        aplicarTema(localStorage.getItem('tema') === 'claro');
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a
+      href="#conteudo"
+      class="sr-only z-50 rounded-md bg-card px-4 py-2 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Ir para o conteúdo
+    </a>
+    <header class="topo sticky top-0 z-40 h-14 border-b">
+      <div class="mx-auto flex h-full max-w-[1280px] items-center gap-1 px-2 sm:px-4 md:gap-4">
+        <MenuMovel client:media="(max-width: 1023px)"><Navegacao /></MenuMovel>
+        <a href={RAIZ} aria-label="Cola, página inicial" class="shrink-0 rounded-md px-2 lg:w-[208px] lg:px-0">
+          <Logo />
+        </a>
+        <div class="flex flex-1 justify-end md:justify-center">
+          <Busca client:load raiz={RAIZ} />
+        </div>
+        <a
+          href={`${RAIZ}prompts/`}
+          class:list={[
+            'flex h-11 items-center rounded-md px-3 text-[13px] font-medium transition-colors hover:text-foreground max-[359px]:hidden md:h-9',
+            promptsAtivo ? 'text-foreground' : 'text-descricao',
+          ]}
+          aria-current={promptsAtivo ? 'true' : undefined}
+        >
+          Prompts
+        </a>
+        <button
+          type="button"
+          id="tema"
+          aria-label="Trocar tema"
+          class="grid size-11 shrink-0 place-items-center rounded-md text-descricao transition-colors hover:text-foreground md:size-9"
+        >
+          <svg width="16" height="16" aria-hidden="true" class="dark:hidden"><use href="#icone-lua"></use></svg>
+          <svg width="16" height="16" aria-hidden="true" class="hidden dark:block"><use href="#icone-sol"></use></svg>
+        </button>
+      </div>
+    </header>
+    <div class="mx-auto max-w-[1280px] lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
+      <aside class="hidden border-r bg-card lg:block">
+        <nav
+          id="lateral"
+          aria-label="Guias e prompts"
+          class="sticky top-14 max-h-[calc(100dvh-56px)] overflow-y-auto overscroll-contain px-3 py-6"
+        >
+          <Navegacao />
+        </nav>
+      </aside>
+      <main id="conteudo" tabindex="-1" class="min-w-0 px-4 py-6 outline-none lg:px-6">
+        <slot />
+      </main>
+    </div>
+    <p id="aviso" class="sr-only" aria-live="polite"></p>
+
+    <svg class="hidden" aria-hidden="true">
+      <symbol id="icone-copiar" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="14" height="14" rx="2"></rect>
+        <path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"></path>
+      </symbol>
+      <symbol id="icone-ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></symbol>
+      <symbol id="icone-lua" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10"></path></symbol>
+      <symbol id="icone-sol" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path
+          d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"
+        ></path>
+      </symbol>
+    </svg>
+
+    <script is:inline>
+      document.getElementById('tema').addEventListener('click', () => {
+        const claro = document.documentElement.classList.contains('dark');
+        aplicarTema(claro);
+        try {
+          localStorage.setItem('tema', claro ? 'claro' : 'escuro');
+        } catch {}
+      });
+      // Deixa o guia aberto à vista quando a lista lateral é maior que a tela.
+      const lateral = document.getElementById('lateral');
+      const ativo = lateral.querySelector('[aria-current="page"]');
+      if (ativo) lateral.scrollTop = ativo.offsetTop - lateral.clientHeight / 3;
+    </script>
+    <script>
+      import { CONFIRMACAO_MS, copiar } from '@/lib/copiar';
+
+      const prazos = new WeakMap<Element, number>();
+      document.addEventListener('click', async (e) => {
+        const botao = (e.target as Element).closest<HTMLElement>('[data-copiar]');
+        // Quem arrasta para selecionar um pedaço do comando não quer copiar a linha.
+        if (!botao || (e.detail > 0 && String(getSelection()))) return;
+        const fonte = botao.querySelector('code') ?? botao.parentElement?.parentElement?.querySelector('pre');
+        if (!(await copiar(fonte?.textContent ?? ''))) return;
+        botao.dataset.copiado = '';
+        clearTimeout(prazos.get(botao));
+        prazos.set(botao, window.setTimeout(() => delete botao.dataset.copiado, CONFIRMACAO_MS));
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .topo {
+    background: color-mix(in srgb, var(--bg-canvas) 80%, transparent);
+    backdrop-filter: blur(8px);
+  }
+  symbol {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

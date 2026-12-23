@@ -41,7 +41,7 @@ ordem: 10
 ```bash
 🔴🟡🟢
 ~ git pull origin main
-~ git log # (OPCIONAL) Mostra o histórico de commmits
+~ git log # (OPCIONAL) Mostra o histórico de commits
 ```
 
 ## Conta
@@ -98,7 +98,7 @@ ordem: 10
 ~ git log --oneline #Mostra todos os commits
 ~ git log -p # Mostra commit com mais detalhes
 ~ git log --graph # Mostra a linha do tempo dos commits
-~ git log --format "..." # Mostra commits detalhados
+~ git log --format="%h %an %s" # Escolhe o que mostrar (hash, autor, título)
 ~ git log --help # Ajuda sobre os comandos
 ```
 

@@ -147,3 +147,64 @@ Com `-p`, ele responde e sai, sem abrir a sessão.
 ~ claude mcp add --transport http <NOME> <URL>    # Conecta uma ferramenta externa (MCP)
 ~ claude mcp list                 # Lista as ferramentas conectadas
 ```
+
+## Dentro da sessão
+
+### Escrever o pedido
+
+```text
+~ explique @src/app.js            # @ aponta um arquivo
+~ ! npm test                      # ! roda o comando e mostra o resultado ao Claude
+~ /                               # Lista os comandos disponíveis
+~ ?                               # Mostra os atalhos
+```
+
+### Conversa e sessões
+
+```text
+~ /clear                          # Começa outra conversa (use ao trocar de tarefa)
+~ /compact                        # Resume a conversa para liberar espaço
+~ /context                        # Mostra quanto espaço já foi usado
+~ /resume                         # Volta a uma conversa antiga
+~ /rename <NOME>                  # Dá nome à sessão
+~ /rewind                         # Volta a conversa ou o código a um ponto anterior
+~ /btw <PERGUNTA>                 # Pergunta rápida, sem entrar na conversa
+~ /export <ARQUIVO>.txt           # Salva a conversa
+~ /exit                           # Sai
+```
+
+### Configurações
+
+```text
+~ /model                          # Troca o modelo
+~ /effort                         # Ajusta quanto ele pensa antes de responder
+~ /permissions                    # Libera ou bloqueia ações
+~ /mcp                            # Gerencia ferramentas externas
+~ /usage                          # Mostra o consumo e os limites do plano
+~ /status                         # Mostra versão, modelo e conta
+~ /help                           # Mostra a ajuda
+```
+
+### Planejar e revisar
+
+```text
+~ /plan <TAREFA>                  # Pede um plano antes de mexer no código
+~ /diff                           # Mostra o que mudou
+~ /code-review                    # Procura erros nas mudanças
+~ /security-review                # Procura falhas de segurança na branch
+~ /simplify                       # Simplifica o código alterado
+```
+
+### Atalhos de teclado
+
+| Tecla | O que faz |
+|-------|-----------|
+| `Esc` | Interrompe o Claude, sem perder o que já foi feito |
+| `Esc` `Esc` | Com o campo vazio, abre as opções de voltar atrás |
+| `Shift+Tab` | Troca o modo de permissão |
+| `Ctrl+J` | Pula linha em qualquer terminal |
+| `Ctrl+V` | Cola uma imagem (`Alt+V` no Windows) |
+| `Ctrl+O` | Mostra os detalhes do que ele fez |
+| `Ctrl+R` | Busca pedidos anteriores |
+| `Ctrl+B` | Deixa a tarefa rodando em segundo plano |
+| `Ctrl+C` | Interrompe ou limpa o campo; de novo, sai |

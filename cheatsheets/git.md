@@ -10,7 +10,8 @@ ordem: 10
 ```bash
 🔴🟡🟢
 ~ git init
-~ git add . || ~ git add <NOME_ARQUIVO> # Adicionar todos os arquivos modificados OU Adicionar o arquivo modificado
+~ git add . # Adicionar todos os arquivos modificados
+~ git add <NOME_ARQUIVO> # Adicionar o arquivo modificado
 ~ git branch -M main
 ~ git remote add origin <HTTPS> || ~ git remote add origin <SSH>
 ~ git push -u origin main # Primeiro envio: vincula a branch ao remoto
@@ -28,7 +29,8 @@ ordem: 10
 ```bash
 🔴🟡🟢
 ~ git status # (OPCIONAL) Mostrar histórico de modificações
-~ git add . || ~ git add <NOME_ARQUIVO> # Adicionar todos os arquivos modificados OU Adicionar o arquivo modificado
+~ git add . # Adicionar todos os arquivos modificados
+~ git add <NOME_ARQUIVO> # Adicionar o arquivo modificado
 ~ git commit -m "<BREVE COMENTÁRIO SOBRE A MODIFICAÇÃO>"
 ~ git remote # (OPCIONAL) Verificar o repositório
 ~ git push origin main

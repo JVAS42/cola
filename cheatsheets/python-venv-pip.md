@@ -1,8 +1,6 @@
 ---
 titulo: "venv, pip e requirements.txt"
 descricao: "Ambientes virtuais e pacotes do Python."
-categoria: Python
-ordem: 30
 ---
 
 ## venv: ambientes virtuais

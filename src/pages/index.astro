@@ -1,15 +1,15 @@
 ---
 import CartaoLink from '@/components/CartaoLink.astro';
 import Layout from '@/layouts/Layout.astro';
-import { listarGuias, listarPrompts, porCategoria } from '@/lib/site';
+import { listarGuias, listarPrompts } from '@/lib/site';
 
 const guias = await listarGuias();
 const prompts = await listarPrompts();
 const secoes = [
-  ...porCategoria(guias).map(([nome, itens]) => ({
-    nome,
-    itens: itens.map((g) => ({ href: g.url, titulo: g.titulo, descricao: g.descricao, rodape: `${g.cartoes.length} tópicos` })),
-  })),
+  {
+    nome: 'Ferramentas',
+    itens: guias.map((g) => ({ href: g.url, titulo: g.titulo, descricao: g.descricao })),
+  },
   {
     nome: 'Prompts',
     itens: prompts.map((p) => ({ href: p.url, titulo: p.titulo, descricao: p.descricao, rodape: p.onde })),

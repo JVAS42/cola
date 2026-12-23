@@ -1,9 +1,9 @@
 ---
-import { listarGuias, listarPrompts, porCategoria, RAIZ } from '@/lib/site';
+import { listarGuias, listarPrompts, RAIZ } from '@/lib/site';
 
 const aqui = Astro.url.pathname;
 const secoes = [
-  ...porCategoria(await listarGuias()).map(([titulo, itens]) => ({ titulo, itens })),
+  { titulo: 'Ferramentas', itens: await listarGuias() },
   { titulo: 'Prompts', itens: (await listarPrompts()).map((p) => ({ ...p, cartoes: [] })) },
 ];
 ---

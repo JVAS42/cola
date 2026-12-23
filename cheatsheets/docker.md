@@ -1,8 +1,6 @@
 ---
 titulo: "Docker"
 descricao: "Imagens, containers e Compose com MySQL."
-categoria: Ferramentas
-ordem: 20
 ---
 
 ## Containers

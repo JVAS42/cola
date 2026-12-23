@@ -1,5 +1,5 @@
 ---
-type Props = { href: string; titulo: string; descricao: string; rodape: string };
+type Props = { href: string; titulo: string; descricao: string; rodape?: string };
 const { href, titulo, descricao, rodape } = Astro.props;
 ---
 
@@ -7,6 +7,6 @@ const { href, titulo, descricao, rodape } = Astro.props;
   <h3 class="titulo-card border-b px-3.5 py-2.5">
     <a href={href} class="after:absolute after:inset-0">{titulo}</a>
   </h3>
-  <p class="flex-1 px-3.5 pt-2.5 text-[13px] text-descricao">{descricao}</p>
-  <p class="px-3.5 pt-2 pb-2.5 text-[13px] text-muted-foreground tabular-nums">{rodape}</p>
+  <p class="flex-1 px-3.5 py-2.5 text-[13px] text-descricao">{descricao}</p>
+  {rodape && <p class="px-3.5 pb-2.5 text-[13px] text-muted-foreground">{rodape}</p>}
 </li>

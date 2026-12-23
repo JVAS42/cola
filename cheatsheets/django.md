@@ -1,8 +1,6 @@
 ---
 titulo: "Django"
 descricao: "Instalação, projeto, servidor e aplicações."
-categoria: Python
-ordem: 40
 ---
 
 ## Instalação

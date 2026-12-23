@@ -3,6 +3,8 @@ titulo: "Git e GitHub"
 descricao: "Commits, branches, histórico e entregas."
 categoria: Ferramentas
 ordem: 10
+---
+
 ## Comandos Básicos
 
 ### Sincronizar Repositórios (Local e Remoto)

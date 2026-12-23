@@ -45,3 +45,73 @@ Feche e abra o terminal antes.
 ```
 
 Se algo falhar, veja a [solução de problemas](https://antigravity.google/docs/cli/troubleshooting).
+
+## Primeiro acesso
+
+### Fazer login
+
+1. Entre na pasta do projeto e rode `agy`.
+2. Escolha **Continue with Google** e entre na sua conta pelo navegador.
+3. Escolha as cores e confirme que confia na pasta.
+
+```bash
+~ cd <PASTA_DO_PROJETO>           # Entra no projeto
+~ agy                             # Abre o Antigravity e pede o login na primeira vez
+~ agy login --status              # Mostra se estou conectado
+```
+
+### Preparar o projeto
+
+Dentro do Antigravity:
+
+```text
+~ leia o projeto e crie um AGENTS.md curto, com comandos e padrões   # Cria as instruções do projeto
+~ /config                         # Abre as preferências
+~ /theme                          # Troca as cores
+~ /keybindings                    # Troca os atalhos
+~ /migrate-agent-settings         # Traz Skills e configurações do Claude Code, Codex ou Cursor
+```
+
+### Exemplo de AGENTS.md
+
+Fica na raiz do projeto e é lido em toda sessão. `GEMINI.md` também funciona. O `CLAUDE.md` do projeto não é lido.
+
+```markdown
+# Projeto
+
+- Instalar: `npm install`
+- Testar antes de cada commit: `npm test`
+- Usar 2 espaços de indentação
+- As rotas ficam em `src/api/`
+- Mensagens de commit em português
+```
+
+### Modos de permissão
+
+Definem o que o Antigravity faz sem perguntar. `Shift+Tab` troca o modo.
+
+| Modo | Sem perguntar |
+|------|---------------|
+| `default` | Só lê os arquivos do projeto |
+| `accept-edits` | Também edita arquivos |
+| `plan` | Lê e propõe um plano antes de mexer |
+| `auto` | Edita e roda comandos, com verificação de segurança automática |
+
+Quando disponível no seu computador, a sessão começa em `auto`. Para aprovar cada passo enquanto aprende, aperte `Shift+Tab` até o nome do modo sumir do canto da tela.
+
+```bash
+~ agy --mode accept-edits         # Edita sozinho, mas pergunta antes de rodar comandos
+```
+
+### Liberar e bloquear ações
+
+Edite `~/.gemini/antigravity-cli/settings.json`, ou use `/permissions`. Vale para todos os projetos.
+
+```json
+{
+  "permissions": {
+    "allow": ["command(npm test)"],
+    "deny": ["command(regex:git push( .*)?)"]
+  }
+}
+```

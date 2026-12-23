@@ -28,7 +28,7 @@ ordem: 10
 
 ```bash
 🔴🟡🟢
-~ git status # (OPCIONAL) Mostrar histórico de modificações
+~ git status # (OPCIONAL) Mostrar arquivos modificados
 ~ git add . # Adicionar todos os arquivos modificados
 ~ git add <NOME_ARQUIVO> # Adicionar o arquivo modificado
 ~ git commit -m "<BREVE COMENTÁRIO SOBRE A MODIFICAÇÃO>"

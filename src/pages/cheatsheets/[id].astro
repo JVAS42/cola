@@ -1,0 +1,51 @@
+---
+import Cartao from '@/components/Cartao.astro';
+import Layout from '@/layouts/Layout.astro';
+import { listarGuias, type Guia } from '@/lib/site';
+
+export async function getStaticPaths() {
+  return (await listarGuias()).map((guia) => ({ params: { id: guia.id }, props: { guia } }));
+}
+type Props = { guia: Guia };
+const { guia } = Astro.props;
+const { progresso, urlAtual } = guia;
+---
+
+<Layout titulo={guia.titulo} descricao={guia.descricao}>
+  <h1>{guia.titulo}</h1>
+  <p class="mt-1 text-descricao">{guia.descricao}</p>
+  {
+    progresso && (
+      <p class="mt-2 text-[13px] text-descricao tabular-nums">
+        {progresso.feitos} de {progresso.total} estudados
+        {progresso.atual && (
+          <>
+            . Estou em:{' '}
+            {urlAtual ? (
+              <a href={urlAtual} class="text-foreground underline decoration-border-hover underline-offset-3 hover:decoration-current">
+                {progresso.atual}
+              </a>
+            ) : (
+              progresso.atual
+            )}
+          </>
+        )}
+      </p>
+    )
+  }
+  {
+    guia.grupos.map((grupo) => {
+      const repete = grupo.cartoes.length === 1 && grupo.cartoes[0].titulo === grupo.titulo;
+      return (
+        <section class="mt-8">
+          <h2 class:list={['mb-3 text-base font-semibold tracking-tight', repete && 'sr-only']}>{grupo.titulo}</h2>
+          <div class="gap-4 md:columns-2">
+            {grupo.cartoes.map((cartao) => (
+              <Cartao cartao={cartao} />
+            ))}
+          </div>
+        </section>
+      );
+    })
+  }
+</Layout>

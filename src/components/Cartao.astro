@@ -1,0 +1,145 @@
+---
+import { Code } from 'astro:components';
+import IconeCopiar from '@/components/IconeCopiar.astro';
+import type { Cartao } from '@/lib/cheatsheet';
+import { html } from '@/lib/site';
+
+type Props = { cartao: Cartao };
+const { cartao } = Astro.props;
+type Lang = Parameters<typeof Code>[0]['lang'];
+---
+
+<article id={cartao.id} class:list={['card', { largo: cartao.largo }]}>
+  <h3 class="titulo-card cabecalho">{cartao.titulo}</h3>
+  {
+    cartao.blocos.map((bloco) => {
+      if (bloco.tipo === 'texto') return <div class="md texto" set:html={html(bloco.md, 'cheatsheets')} />;
+      if (bloco.tipo === 'codigo')
+        return (
+          <div class="codigo">
+            <div class="barra">
+              <span translate="no">{bloco.lang || 'texto'}</span>
+              <button type="button" data-copiar aria-label={`Copiar código: ${cartao.titulo}`}>
+                <IconeCopiar />
+              </button>
+            </div>
+            <Code code={bloco.codigo} lang={(bloco.lang || 'plaintext') as Lang} theme="css-variables" />
+          </div>
+        );
+      return (
+        <ul class="linhas">
+          {bloco.linhas.map((linha) => (
+            <li>
+              {linha.comando ? (
+                <button type="button" data-copiar>
+                  <span class="min-w-0 flex-1">
+                    <span class="sr-only">Copiar </span>
+                    <code translate="no">{linha.comando}</code>
+                    {linha.descricao && <span class="descricao">{linha.descricao}</span>}
+                  </span>
+                  <IconeCopiar />
+                </button>
+              ) : (
+                <p class="descricao nota">{linha.descricao}</p>
+              )}
+            </li>
+          ))}
+        </ul>
+      );
+    })
+  }
+</article>
+
+<style>
+  article {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  article:target {
+    border-color: var(--accent);
+  }
+  .largo {
+    column-span: all;
+  }
+  .cabecalho {
+    padding: 10px 14px;
+  }
+  .cabecalho ~ * {
+    border-top: 1px solid var(--border-default);
+  }
+  .texto {
+    padding: 10px 14px;
+  }
+  li + li {
+    border-top: 1px solid var(--border-default);
+  }
+  li button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    text-align: left;
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  li button:hover {
+    background: var(--bg-subtle);
+  }
+  li button[data-copiado] {
+    background: var(--success-soft);
+  }
+  button:focus-visible {
+    outline-offset: -2px;
+  }
+  code {
+    display: block;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    user-select: text;
+  }
+  .descricao {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .nota {
+    padding: 8px 14px;
+  }
+  .barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 14px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+  .barra button {
+    display: grid;
+    width: 44px;
+    height: 32px;
+    place-items: center;
+    border-radius: var(--radius-control);
+    color: var(--text-primary);
+  }
+  .codigo :global(pre) {
+    --astro-code-foreground: var(--text-primary);
+    --astro-code-background: transparent;
+    --astro-code-token-comment: var(--text-secondary);
+    overflow-x: auto;
+    padding: 0 14px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .codigo :global(pre:focus-visible) {
+    outline-offset: -2px;
+  }
+  .codigo :global(pre code) {
+    display: block;
+    width: max-content;
+  }
+</style>

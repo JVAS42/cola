@@ -1,35 +1,13 @@
-<h1 align="center"> Módulo 3 · Desenvolvimento Web Full Stack 🌐 </h1>
-
-<p align="center"> <a href="../README.md">⬅ Índice</a> · 📅 Semana 27/2027 a 52/2027 · 📚 Arquitetura Limpa </p>
-
-✅ estudado · 📍 estou aqui · ⬜ a estudar
-
-| ✔ | Semana | Assunto | Inglês |
-|---|--------|---------|--------|
-| ⬜ | 27/2027 | Web & HTML Semântico | CIMV 13 |
-| ⬜ | 28/2027 | CSS & Layout Responsivo | |
-| ⬜ | 29/2027 | JavaScript I | |
-| ⬜ | 30–31/2027 | JavaScript II: DOM & Assíncrono | CIMV 14 |
-| ⬜ | 32/2027 | TypeScript | |
-| ⬜ | 33–34/2027 | React I | CIMV 15 |
-| ⬜ | 35–36/2027 | React II | CIMV 16 (sem. 36) |
-| ⬜ | 37/2027 | SPA, SSR, SSG & Next.js | |
-| ⬜ | 38/2027 | Design de APIs REST | |
-| ⬜ | 39/2027 | FastAPI I | |
-| ⬜ | 40–41/2027 | FastAPI II: ORM & PostgreSQL | CIMV 17 |
-| ⬜ | 42–43/2027 | Autenticação & Autorização | |
-| ⬜ | 44/2027 | Código Seguro & OWASP | CIMV 18 |
-| ⬜ | 45/2027 | Testes de API & E2E | |
-| ⬜ | 46/2027 | Django & DRF | |
-| ⬜ | 47/2027 | NoSQL & Cache | |
-| ⬜ | 48/2027 | GraphQL, gRPC & WebSockets | CIMV 19 |
-| ⬜ | 49–52/2027 | Projeto: Workout Tracker | CIMV 20 (sem. 52) |
-
+---
+titulo: "Módulo 3: Desenvolvimento Web Full Stack"
+descricao: "HTML, CSS, JavaScript, React, FastAPI e segurança."
+categoria: Roteiro de estudos
+ordem: 103
 ---
 
-<h2 align="center"> Parte 1: Front-end </h2>
+## Parte 1: Front-end
 
-<h3 align="center"> Web & HTML Semântico </h3>
+### Web & HTML Semântico
 
 ```html
 🔴🟡🟢
@@ -48,7 +26,7 @@
 <!-- DevTools: F12 (Elements, Console, Network) -->
 ```
 
-<h3 align="center"> CSS & Layout Responsivo </h3>
+### CSS & Layout Responsivo
 
 ```css
 🔴🟡🟢
@@ -65,7 +43,7 @@
 /* Tailwind: class="flex gap-4 md:w-1/2" */
 ```
 
-<h3 align="center"> JavaScript I </h3>
+### JavaScript I
 
 ```javascript
 🔴🟡🟢
@@ -83,7 +61,7 @@ export function f() {}                 // em outro arquivo: import { f } from ".
 // Use === (== converte tipos)
 ```
 
-<h3 align="center"> JavaScript II: DOM & Assíncrono </h3>
+### JavaScript II: DOM & Assíncrono
 
 ```javascript
 🔴🟡🟢
@@ -102,7 +80,7 @@ document.querySelector("#form").addEventListener("submit", async (e) => {
 // Em paralelo: await Promise.all([a(), b()])
 ```
 
-<h3 align="center"> TypeScript </h3>
+### TypeScript
 
 ```typescript
 🔴🟡🟢
@@ -118,9 +96,9 @@ function ler(r: Resposta<Usuario>) {
 // Dados de API: o tipo não valida em tempo de execução (use zod)
 ```
 
-<h3 align="center"> React I </h3>
+### React I
 
-<p align="center"> Instalação: <a href="../React/react-estrutura-basica.md">React com Vite</a> </p>
+Instalação: [React com Vite](react.md)
 
 ```jsx
 🔴🟡🟢
@@ -140,7 +118,7 @@ function Lista({ titulo }) {                  // props: entrada do componente
 // Não mute o estado: setItens([...itens, novo])
 ```
 
-<h3 align="center"> React II: Rotas, Dados & Formulários </h3>
+### React II: Rotas, Dados & Formulários
 
 ```jsx
 🔴🟡🟢
@@ -155,39 +133,36 @@ const Schema = z.object({ email: z.string().email() }); // zod valida o formulá
 // Testes: Vitest + Testing Library (npx vitest)
 ```
 
-<h3 align="center"> SPA, SSR, SSG & Next.js </h3>
+### SPA, SSR, SSG & Next.js
+
+- **SPA:** o navegador monta a tela (apps logados)
+- **SSR:** o servidor monta o HTML a cada requisição (dado fresco + SEO)
+- **SSG:** HTML gerado no build (blog, documentação)
+- App Router: app/page.tsx = rota; layout.tsx = moldura
+- Server Component é o padrão; "use client" só para estado e eventos
+- Core Web Vitals: LCP (carregar) · INP (responder) · CLS (não pular)
 
 ```bash
 🔴🟡🟢
-SPA  o navegador monta a tela (apps logados)
-SSR  o servidor monta o HTML a cada requisição (dado fresco + SEO)
-SSG  HTML gerado no build (blog, documentação)
-App Router: app/page.tsx = rota; layout.tsx = moldura
-Server Component é o padrão; "use client" só para estado e eventos
-Core Web Vitals: LCP (carregar) · INP (responder) · CLS (não pular)
-
 ~ npx create-next-app@latest
 ```
 
-<h2 align="center"> Parte 2: Back-end, APIs & Segurança </h2>
+## Parte 2: Back-end, APIs & Segurança
 
-<h3 align="center"> Design de APIs REST </h3>
+### Design de APIs REST
 
-```bash
-🔴🟡🟢
-GET /treinos          lista (paginar: ?page=2&limit=20)
-POST /treinos         cria -> 201
-GET /treinos/{id}     lê
-PUT /treinos/{id}     substitui
-PATCH /treinos/{id}   altera parte
-DELETE /treinos/{id}  apaga -> 204
-Idempotentes: GET, PUT, DELETE (repetir dá o mesmo resultado); POST não
-200 ok · 400 ruim · 401 quem é você? · 403 sem permissão · 404 não existe
-409 conflito · 422 validação · 429 muitas requisições · 500 erro do servidor
-Versão: /v1/...   Contrato: OpenAPI (Swagger)
-```
+- `GET /treinos`: lista (paginar: `?page=2&limit=20`)
+- `POST /treinos`: cria, responde 201
+- `GET /treinos/{id}`: lê
+- `PUT /treinos/{id}`: substitui
+- `PATCH /treinos/{id}`: altera parte
+- `DELETE /treinos/{id}`: apaga, responde 204
+- Idempotentes: GET, PUT, DELETE (repetir dá o mesmo resultado); POST não
+- 200 ok · 400 ruim · 401 quem é você? · 403 sem permissão · 404 não existe
+- 409 conflito · 422 validação · 429 muitas requisições · 500 erro do servidor
+- Versão: `/v1/...` · Contrato: OpenAPI (Swagger)
 
-<h3 align="center"> FastAPI I </h3>
+### FastAPI I
 
 ```python
 🔴🟡🟢
@@ -211,7 +186,7 @@ def criar(t: Treino): return t
 # Não chame código bloqueante dentro de "async def"
 ```
 
-<h3 align="center"> FastAPI II: ORM, Migrações & PostgreSQL </h3>
+### FastAPI II: ORM, Migrações & PostgreSQL
 
 ```python
 🔴🟡🟢
@@ -234,22 +209,19 @@ with Session(engine) as s:
 # N+1: carregue relações com selectinload()
 ```
 
-<h3 align="center"> Autenticação & Autorização </h3>
+### Autenticação & Autorização
 
-```bash
-🔴🟡🟢
-Autenticação = quem é · Autorização = o que pode
-Sessão: estado no servidor, fácil de revogar
-JWT: assinado, NÃO criptografado (não ponha segredo dentro)
-access token curto + refresh token longo (guardado com cuidado, revogável)
-Cookie HttpOnly + Secure + SameSite protege contra roubo por script
-OAuth2 = delegar acesso · OIDC = OAuth2 + identidade (login social)
-Senha: nunca em texto puro; bcrypt ou argon2
-RBAC = permissão por papel; confira também o DONO do recurso (IDOR)
-CORS: o navegador só libera origens que o servidor permite
-```
+- Autenticação = quem é · Autorização = o que pode
+- Sessão: estado no servidor, fácil de revogar
+- JWT: assinado, NÃO criptografado (não ponha segredo dentro)
+- access token curto + refresh token longo (guardado com cuidado, revogável)
+- Cookie HttpOnly + Secure + SameSite protege contra roubo por script
+- OAuth2 = delegar acesso · OIDC = OAuth2 + identidade (login social)
+- Senha: nunca em texto puro; bcrypt ou argon2
+- RBAC = permissão por papel; confira também o DONO do recurso (IDOR)
+- CORS: o navegador só libera origens que o servidor permite
 
-<h3 align="center"> Código Seguro & OWASP </h3>
+### Código Seguro & OWASP
 
 ```python
 🔴🟡🟢
@@ -265,7 +237,7 @@ cur.execute(f"SELECT * FROM u WHERE email = '{email}'")     # SQL injection
 #             X-Content-Type-Options: nosniff
 ```
 
-<h3 align="center"> Testes de API & E2E </h3>
+### Testes de API & E2E
 
 ```python
 🔴🟡🟢
@@ -281,9 +253,9 @@ def test_cria():
 # E2E: playwright codegen <URL> grava o teste; pytest roda
 ```
 
-<h3 align="center"> Django & DRF </h3>
+### Django & DRF
 
-<p align="center"> Instalação: <a href="../Python/django-estrutura-basica.md">Django com venv</a> </p>
+Instalação: [Django com venv](django.md)
 
 ```python
 🔴🟡🟢
@@ -309,23 +281,23 @@ class TreinoViewSet(viewsets.ModelViewSet):
 # Django: tudo incluso (ORM, admin, auth) · FastAPI: leve, async, você monta
 ```
 
-<h3 align="center"> NoSQL & Cache </h3>
+### NoSQL & Cache
+
+- Documento (MongoDB)     dados flexíveis, aninhados
+- Chave-valor (Redis)     cache, sessão, fila, rate limit
+- Colunar (Cassandra)     escrita em volume enorme
+- Grafo (Neo4j)           relações são o principal
+- Cache-aside: procura no cache > se faltar, lê do banco e grava com TTL
+- Difícil: invalidar o cache quando o dado muda
 
 ```bash
 🔴🟡🟢
-Documento (MongoDB)     dados flexíveis, aninhados
-Chave-valor (Redis)     cache, sessão, fila, rate limit
-Colunar (Cassandra)     escrita em volume enorme
-Grafo (Neo4j)           relações são o principal
-Cache-aside: procura no cache > se faltar, lê do banco e grava com TTL
-Difícil: invalidar o cache quando o dado muda
-
 ~ redis-cli SET chave valor EX 60
 ~ redis-cli GET chave
 ~ redis-cli INCR hits:ip        # base de um rate limit
 ```
 
-<h3 align="center"> GraphQL, gRPC & WebSockets </h3>
+### GraphQL, gRPC & WebSockets
 
 ```graphql
 🔴🟡🟢
@@ -338,9 +310,34 @@ type Treino { id: ID! nome: String! }
 # Resolver = função que busca cada campo (cuidado com N+1: DataLoader)
 ```
 
----
-
-<h3 align="center"> 🛠️ Projetos </h3>
+## Projetos
 
 - **Prático:** API FastAPI + PostgreSQL com cadastro/login JWT, CRUD de treinos, agendamento e relatórios de progresso; front-end React + TypeScript; testes e OpenAPI.
 - **Integrador:** Workout Tracker (roadmap.sh, Backend Projects).
+
+## Progresso
+
+Semana 27/2027 a 52/2027. Livro: Arquitetura Limpa.
+
+✅ estudado, 📍 estou aqui, ⬜ a estudar.
+
+| ✔ | Semana | Assunto | Inglês |
+|---|--------|---------|--------|
+| ⬜ | 27/2027 | Web & HTML Semântico | CIMV 13 |
+| ⬜ | 28/2027 | CSS & Layout Responsivo | |
+| ⬜ | 29/2027 | JavaScript I | |
+| ⬜ | 30–31/2027 | JavaScript II: DOM & Assíncrono | CIMV 14 |
+| ⬜ | 32/2027 | TypeScript | |
+| ⬜ | 33–34/2027 | React I | CIMV 15 |
+| ⬜ | 35–36/2027 | React II | CIMV 16 (sem. 36) |
+| ⬜ | 37/2027 | SPA, SSR, SSG & Next.js | |
+| ⬜ | 38/2027 | Design de APIs REST | |
+| ⬜ | 39/2027 | FastAPI I | |
+| ⬜ | 40–41/2027 | FastAPI II: ORM & PostgreSQL | CIMV 17 |
+| ⬜ | 42–43/2027 | Autenticação & Autorização | |
+| ⬜ | 44/2027 | Código Seguro & OWASP | CIMV 18 |
+| ⬜ | 45/2027 | Testes de API & E2E | |
+| ⬜ | 46/2027 | Django & DRF | |
+| ⬜ | 47/2027 | NoSQL & Cache | |
+| ⬜ | 48/2027 | GraphQL, gRPC & WebSockets | CIMV 19 |
+| ⬜ | 49–52/2027 | Projeto: Workout Tracker | CIMV 20 (sem. 52) |

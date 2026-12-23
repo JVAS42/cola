@@ -1,6 +1,6 @@
 ---
-titulo: "React com Vite"
-descricao: "Node.js, criação e execução do projeto."
+titulo: "React"
+descricao: "Projeto com Vite, estado e dados."
 icone: react
 ---
 
@@ -40,4 +40,37 @@ Para encerrar, use `CTRL + C`.
 ```bash
 🔴🟡🟢
 ~ npm run dev                      # Inicia o servidor de desenvolvimento
+```
+
+## Componentes
+
+### Estado
+
+```jsx
+~ const [itens, setItens] = useState([]);   # Cria o estado
+~ setItens([...itens, novo]);               # Adiciona sem alterar o original
+~ setItens(itens.filter((i) => i.id !== id));   # Remove
+~ {itens.map((i) => <li key={i.id}>{i.nome}</li>)}   # Mostra a lista
+~ {aberto && <Painel />}                    # Mostra só se for verdadeiro
+```
+
+### Buscar dados
+
+```jsx
+import { useEffect, useState } from "react";
+
+function Lista() {
+  const [itens, setItens] = useState([]);
+
+  useEffect(() => {
+    const ctrl = new AbortController();
+    fetch("/api/itens", { signal: ctrl.signal })
+      .then((r) => r.json())
+      .then(setItens)
+      .catch((e) => { if (e.name !== "AbortError") console.error(e); });
+    return () => ctrl.abort();   // limpeza ao sair da tela
+  }, []);                        // [] = só ao entrar
+
+  return <ul>{itens.map((i) => <li key={i.id}>{i.nome}</li>)}</ul>;
+}
 ```

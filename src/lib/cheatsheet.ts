@@ -10,7 +10,6 @@ export type Cartao = { id: string; titulo: string; blocos: Bloco[]; largo: boole
 export type Grupo = { titulo: string; cartoes: Cartao[] };
 
 const MARCADOR = '🔴🟡🟢';
-const SHELL = new Set(['bash', 'sh', 'shell', 'powershell', 'console']);
 const TABELA_LARGA = /^\|(?:[^|\n]*\|){4,}\s*$/m;
 
 /** `~ a || ~ b # descrição` vira uma linha por alternativa; quem não tem descrição herda a última. */
@@ -25,7 +24,7 @@ function lerComando(linha: string): Linha[] {
 
 function lerCodigo(lang: string, linhas: string[]): Bloco {
   const uteis = linhas.filter((l) => l.trim() !== MARCADOR);
-  if (!SHELL.has(lang) || !uteis.some((l) => l.startsWith('~ '))) {
+  if (!uteis.some((l) => l.startsWith('~ '))) {
     return { tipo: 'codigo', lang, codigo: uteis.join('\n').trimEnd() };
   }
   const saida: Linha[] = [];

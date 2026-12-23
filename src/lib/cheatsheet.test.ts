@@ -27,6 +27,11 @@ test('junta linhas continuadas com barra invertida e aceita CRLF', () => {
   assert.equal(comandos('~ docker run \\\r\n  -d app\r')[0].comando, 'docker run \\\n  -d app');
 });
 
+test('linhas com til são copiáveis em qualquer linguagem', () => {
+  const [bloco] = lerGuia('## G\n```python\n~ df.head()  # Primeiras linhas\n```')[0].cartoes[0].blocos;
+  assert.deepEqual(bloco, { tipo: 'comandos', linhas: [{ comando: 'df.head()', descricao: 'Primeiras linhas' }] });
+});
+
 test('código que não é comando fica inteiro', () => {
   const [grupo] = lerGuia('## G\n### C\n```python\n🔴🟡🟢\n# oi\nx = 1\n```');
   assert.deepEqual(grupo.cartoes[0].blocos, [{ tipo: 'codigo', lang: 'python', codigo: '# oi\nx = 1' }]);

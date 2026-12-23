@@ -112,3 +112,38 @@ Salve como `.claude/settings.json` no projeto, ou use `/permissions`.
   }
 }
 ```
+
+## Comandos de terminal
+
+### Abrir e continuar
+
+```bash
+~ claude                          # Abre uma sessão nova
+~ claude "explique este projeto"  # Abre já com um pedido
+~ claude -c                       # Continua a última conversa desta pasta
+~ claude -r                       # Escolhe uma conversa antiga
+~ claude -n "<NOME>"              # Dá nome à sessão, para achar depois
+~ claude --model sonnet           # Escolhe o modelo (opus, sonnet, haiku ou fable)
+~ claude --permission-mode plan   # Começa planejando, sem editar
+~ claude -w <NOME>                # Trabalha em uma cópia isolada do repositório (worktree)
+```
+
+### Usar em scripts
+
+Com `-p`, ele responde e sai, sem abrir a sessão.
+
+```bash
+~ claude -p "explique o arquivo main.py"          # Responde no terminal
+~ cat erro.log | claude -p "qual é a causa?"      # Analisa a saída de outro comando
+~ git diff | claude -p "resuma estas mudanças"    # Resume o que mudou
+~ claude -p "liste as rotas" --output-format json # Responde em JSON
+```
+
+### Conta e integrações
+
+```bash
+~ claude auth login               # Entra na conta
+~ claude auth logout              # Sai da conta
+~ claude mcp add --transport http <NOME> <URL>    # Conecta uma ferramenta externa (MCP)
+~ claude mcp list                 # Lista as ferramentas conectadas
+```

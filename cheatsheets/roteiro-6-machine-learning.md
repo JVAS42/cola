@@ -1,28 +1,13 @@
-<h1 align="center"> Módulo 6 · Machine Learning 🤖 </h1>
-
-<p align="center"> <a href="../README.md">⬅ Índice</a> · 📅 Semana 44/2028 a 5/2029 · 📚 Mãos à Obra: ML com Scikit-Learn, Keras & TensorFlow </p>
-
-✅ estudado · 📍 estou aqui · ⬜ a estudar
-
-| ✔ | Semana | Assunto | Inglês |
-|---|--------|---------|--------|
-| ⬜ | 44/2028 | Fundamentos & Workflow sklearn | TOEFL |
-| ⬜ | 45/2028 | Regressão Linear & Regularização | TOEFL |
-| ⬜ | 46/2028 | Logística & KNN | TOEFL |
-| ⬜ | 47/2028 | Métricas & Validação Cruzada | TOEFL |
-| ⬜ | 48/2028 | Features & Pipelines | TOEFL |
-| ⬜ | 49/2028 | Árvores & Random Forest | TOEFL |
-| ⬜ | 50–51/2028 | Boosting & Hiperparâmetros | TOEFL |
-| ⬜ | 52/2028 | Não Supervisionado | TOEFL |
-| ⬜ | 1/2029 | SVM, Desbalanceamento & Interpretabilidade | TOEFL |
-| ⬜ | 2/2029 | Séries Temporais com ML | TOEFL |
-| ⬜ | 3–5/2029 | Projeto: House Prices | TOEFL |
-
+---
+titulo: "Módulo 6: Machine Learning"
+descricao: "Scikit-learn, métricas, pipelines, árvores e boosting."
+categoria: Roteiro de estudos
+ordem: 106
 ---
 
-<h2 align="center"> Parte 1: Supervisionado & Não Supervisionado </h2>
+## Parte 1: Supervisionado & Não Supervisionado
 
-<h3 align="center"> Fundamentos & Workflow </h3>
+### Fundamentos & Workflow
 
 ```python
 🔴🟡🟢
@@ -39,7 +24,7 @@ modelo.fit(X_tr, y_tr); pred = modelo.predict(X_te)
 # Vazamento: informação do teste ou do futuro entrando no treino
 ```
 
-<h3 align="center"> Regressão Linear & Regularização </h3>
+### Regressão Linear & Regularização
 
 ```python
 🔴🟡🟢
@@ -51,7 +36,7 @@ m = make_pipeline(PolynomialFeatures(2), StandardScaler(), Ridge(alpha=1.0))
 # MAE (robusto) · MSE (pune erro grande) · RMSE (na unidade do alvo)
 ```
 
-<h3 align="center"> Classificação: Logística & KNN </h3>
+### Classificação: Logística & KNN
 
 ```python
 🔴🟡🟢
@@ -65,7 +50,7 @@ pred = (p >= 0.3).astype(int)        # o limiar é decisão de negócio
 # Multiclasse: softmax ou um-contra-todos
 ```
 
-<h3 align="center"> Métricas & Validação Cruzada </h3>
+### Métricas & Validação Cruzada
 
 ```python
 🔴🟡🟢
@@ -80,7 +65,7 @@ cross_val_score(clf, X_tr, y_tr, cv=StratifiedKFold(5, shuffle=True), scoring="f
 # Dados no tempo: TimeSeriesSplit
 ```
 
-<h3 align="center"> Engenharia de Features & Pipelines </h3>
+### Engenharia de Features & Pipelines
 
 ```python
 🔴🟡🟢
@@ -97,7 +82,7 @@ modelo = make_pipeline(pre, LogisticRegression())
 # Seleção: filtro (correlação), wrapper (RFE), embutida (Lasso, árvores)
 ```
 
-<h3 align="center"> Árvores & Random Forest </h3>
+### Árvores & Random Forest
 
 ```python
 🔴🟡🟢
@@ -111,7 +96,7 @@ rf = RandomForestClassifier(n_estimators=300, max_depth=None, min_samples_leaf=5
 # feature_importances_ favorece alta cardinalidade; use permutation_importance
 ```
 
-<h3 align="center"> Boosting & Hiperparâmetros </h3>
+### Boosting & Hiperparâmetros
 
 ```python
 🔴🟡🟢
@@ -129,7 +114,7 @@ def objetivo(trial):
 optuna.create_study(direction="maximize").optimize(objetivo, n_trials=30)
 ```
 
-<h3 align="center"> Não Supervisionado </h3>
+### Não Supervisionado
 
 ```python
 🔴🟡🟢
@@ -143,7 +128,7 @@ IsolationForest().fit_predict(Xs)                 # anomalias: -1
 # Hierárquico: dendrograma · t-SNE/UMAP: só para visualizar
 ```
 
-<h3 align="center"> SVM, Desbalanceamento & Interpretabilidade </h3>
+### SVM, Desbalanceamento & Interpretabilidade
 
 ```python
 🔴🟡🟢
@@ -159,7 +144,7 @@ shap.plots.beeswarm(shap.TreeExplainer(rf_reg)(X_te))   # ex.: modelo de regress
 # SHAP: contribuição de cada feature · LIME: aproximação local
 ```
 
-<h3 align="center"> Séries Temporais com ML </h3>
+### Séries Temporais com ML
 
 ```python
 🔴🟡🟢
@@ -172,9 +157,27 @@ from prophet import Prophet        # colunas obrigatórias: ds, y
 m = Prophet().fit(hist); m.predict(m.make_future_dataframe(periods=30))
 ```
 
----
-
-<h3 align="center"> 🛠️ Projetos </h3>
+## Projetos
 
 - **Prático:** competição House Prices: EDA, feature engineering, pipeline sklearn, comparação de modelos (Ridge, RF, XGBoost), interpretação com SHAP e modelo servido em FastAPI + Docker.
 - **Integrador:** House Prices, Advanced Regression Techniques (Kaggle).
+
+## Progresso
+
+Semana 44/2028 a 5/2029. Livro: Mãos à Obra: ML com Scikit-Learn, Keras & TensorFlow.
+
+✅ estudado, 📍 estou aqui, ⬜ a estudar.
+
+| ✔ | Semana | Assunto | Inglês |
+|---|--------|---------|--------|
+| ⬜ | 44/2028 | Fundamentos & Workflow sklearn | TOEFL |
+| ⬜ | 45/2028 | Regressão Linear & Regularização | TOEFL |
+| ⬜ | 46/2028 | Logística & KNN | TOEFL |
+| ⬜ | 47/2028 | Métricas & Validação Cruzada | TOEFL |
+| ⬜ | 48/2028 | Features & Pipelines | TOEFL |
+| ⬜ | 49/2028 | Árvores & Random Forest | TOEFL |
+| ⬜ | 50–51/2028 | Boosting & Hiperparâmetros | TOEFL |
+| ⬜ | 52/2028 | Não Supervisionado | TOEFL |
+| ⬜ | 1/2029 | SVM, Desbalanceamento & Interpretabilidade | TOEFL |
+| ⬜ | 2/2029 | Séries Temporais com ML | TOEFL |
+| ⬜ | 3–5/2029 | Projeto: House Prices | TOEFL |

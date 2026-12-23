@@ -266,3 +266,16 @@ Adicione um filtro por data na lista de pedidos.
 - Se ele errar duas vezes no mesmo ponto, use `/clear` e escreva um pedido melhor.
 - Leia as mudanças com `/diff` antes de fazer commit.
 - Não cole senhas nem chaves na conversa.
+
+## Links oficiais
+
+### Documentação
+
+- [Início rápido](https://code.claude.com/docs/pt/quickstart)
+- [Instalação completa](https://code.claude.com/docs/pt/setup)
+- [Problemas na instalação e no login](https://code.claude.com/docs/pt/troubleshoot-install)
+- [Comandos da sessão](https://code.claude.com/docs/pt/commands)
+- [Comandos de terminal](https://code.claude.com/docs/pt/cli-reference)
+- [Fluxos de trabalho comuns](https://code.claude.com/docs/pt/common-workflows)
+- [Nunca usou um terminal?](https://code.claude.com/docs/pt/terminal-guide)
+- [Curso gratuito Claude Code 101](https://academy.claude.com/courses/claude-code-101) (em inglês)

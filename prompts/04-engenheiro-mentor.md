@@ -42,7 +42,7 @@ INÍCIO: faça uma introdução breve da arquitetura, confirme a fase 1 e me dê
 ```text
 PROJETO: [proposta, ou "me sugira opções"]
 REQUISITOS: [lista curta]
-STACK: [Python + Django + DRF, JWT com djangorestframework-simplejwt, django-filter, SQLite em dev e PostgreSQL depois, testes com Django ou pytest]
+STACK: [= Python + Django + DRF, JWT com djangorestframework-simplejwt, django-filter, SQLite em dev e PostgreSQL depois, testes com Django ou pytest]
 MEU NÍVEL: [o que já fiz e o que nunca fiz]
 QUERO PRATICAR: [ferramentas ou temas]
 ```

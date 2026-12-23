@@ -137,5 +137,6 @@ ordem: 10
 
 ~ git tag -d <NOME_VERSAO> # Remover a tag da versão
 
-~ git push origin --tags || ~ git push origin --tags # Subir uma tag
+~ git push origin <NOME_VERSAO> # Subir uma tag
+~ git push origin --tags # Subir todas as tags
 ```

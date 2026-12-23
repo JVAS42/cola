@@ -208,3 +208,61 @@ Com `-p`, ele responde e sai, sem abrir a sessão.
 | `Ctrl+R` | Busca pedidos anteriores |
 | `Ctrl+B` | Deixa a tarefa rodando em segundo plano |
 | `Ctrl+C` | Interrompe ou limpa o campo; de novo, sai |
+
+## Exemplos de uso
+
+### Entender um projeto
+
+```text
+~ me dê uma visão geral deste projeto             # Comece amplo
+~ onde fica a autenticação e como ela funciona?   # Depois aprofunde
+~ siga o caminho do login, da tela até o banco    # Entenda um fluxo
+```
+
+### Corrigir um erro
+
+Diga o que acontece, como repetir e como conferir.
+
+```text
+Ao errar a senha, a tela de login fica em branco.
+Para repetir: abra /login e envie uma senha errada.
+Encontre a causa e corrija.
+Crie um teste que falhe sem a correção.
+```
+
+### Criar uma funcionalidade
+
+Use com `/plan`, para aprovar o caminho antes.
+
+```text
+Adicione um filtro por data na lista de pedidos.
+- Siga o padrão do filtro por status em @src/pedidos/
+- Não adicione bibliotecas
+- Rode os testes no fim e mostre o resultado
+```
+
+### Testes e refatoração
+
+```text
+~ crie testes para @src/calculo.js, incluindo casos de borda       # Testes
+~ rode os testes e corrija as falhas                               # Correção
+~ refatore @src/utils.js sem mudar o comportamento e rode os testes   # Refatoração
+```
+
+### Git
+
+```text
+~ o que eu mudei desde o último commit?           # Resumo
+~ faça commits atômicos com mensagens descritivas # Commits
+~ crie um pull request explicando as mudanças     # Pull request (precisa do gh)
+~ me ajude a resolver os conflitos do merge       # Conflitos
+```
+
+### Boas práticas
+
+- Seja específico: diga o arquivo, o resultado esperado e o que não mudar.
+- Peça uma forma de conferir: testes, build ou captura de tela.
+- Use `/clear` entre tarefas diferentes.
+- Se ele errar duas vezes no mesmo ponto, use `/clear` e escreva um pedido melhor.
+- Leia as mudanças com `/diff` antes de fazer commit.
+- Não cole senhas nem chaves na conversa.

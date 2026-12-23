@@ -1,0 +1,76 @@
+---
+import { listarGuias, listarPrompts, porCategoria, RAIZ } from '@/lib/site';
+
+const aqui = Astro.url.pathname;
+const secoes = [
+  ...porCategoria(await listarGuias()).map(([titulo, itens]) => ({ titulo, itens })),
+  { titulo: 'Prompts', itens: (await listarPrompts()).map((p) => ({ ...p, cartoes: [] })) },
+];
+---
+
+<a href={RAIZ} class="item" aria-current={aqui === RAIZ ? 'page' : undefined}>Início</a>
+{
+  secoes.map(({ titulo, itens }) => (
+    <div class="mt-5">
+      <h2 class="rotulo mb-2 px-3">{titulo}</h2>
+      <ul>
+        {itens.map((item) => (
+          <li>
+            <a href={item.url} class="item" aria-current={aqui === item.url ? 'page' : undefined}>
+              {item.titulo}
+            </a>
+            {aqui === item.url && item.cartoes.length > 1 && (
+              <ul class="mb-2 ml-3 border-l">
+                {item.cartoes.map((c) => (
+                  <li>
+                    <a href={`#${c.id}`} class="topico">
+                      {c.titulo}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))
+}
+
+<style>
+  .item,
+  .topico {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.4;
+    transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .item {
+    padding: 6px 12px;
+    border-left: 2px solid transparent;
+  }
+  .topico {
+    padding: 4px 12px;
+    font-size: 12px;
+  }
+  .item:hover,
+  .topico:hover {
+    color: var(--text-primary);
+  }
+  .item:focus-visible,
+  .topico:focus-visible {
+    outline-offset: -2px;
+  }
+  .item[aria-current] {
+    border-left-color: var(--accent);
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+  @media (pointer: coarse) {
+    .item,
+    .topico {
+      padding-block: 11px;
+    }
+  }
+</style>

@@ -1,12 +1,15 @@
-<h1 align="center"> Guia Inicial de React com Vite ⚛️ </h1>
+---
+titulo: "React com Vite"
+descricao: "Node.js, criação e execução do projeto."
+categoria: Front-end
+ordem: 50
+---
 
+## Instalação
 
-<p align="center">
-Este projeto tem como objetivo servir como guia prático para instalação do Node.js, criação de um projeto React utilizando Vite e organização inicial da estrutura de pastas.
-</p>
+### Instalar o Node.js
 
-<h2 align="center">🔹 Instalando o Node.js</h2>
-<p align="center"> 🔗 <a href="https://nodejs.org/pt-br/download" target="_blank"> Download oficial </a> </p>
+[Download oficial](https://nodejs.org/pt-br/download)
 
 ```bash
 🔴🟡🟢
@@ -14,33 +17,28 @@ Este projeto tem como objetivo servir como guia prático para instalação do No
 ~ npm -v    # Verifica a versão do npm
 ```
 
-<h3 align="center">🔹 Criando um Projeto React com Vite</h3>
+## Projeto
+
+### Criar um projeto com Vite
 
 ```bash
 🔴🟡🟢
-~ npm create vite@latest           # Criar projeto em nova pasta
-	OU
-~ npm create vite@latest .         # Criar projeto no diretório atual
+~ npm create vite@latest           # Cria o projeto em uma nova pasta
+~ npm create vite@latest .         # Cria o projeto no diretório atual
 ```
 
-<h3 align="center">Instalar dependências</h3>
+### Instalar dependências
 
 ```bash
 🔴🟡🟢
-~ npm install
-	OU
-~ npm i
+~ npm install                      # Instala tudo do package.json (atalho: npm i)
 ```
 
-<h2 align="center"> 🔹 Rodar o Projeto </h2>
+### Rodar o projeto
+
+Para encerrar, use `CTRL + C`.
 
 ```bash
 🔴🟡🟢
-~ npm run dev
-```
-
-<p align="center"> Para encerrar o servidor: </p>
-
-```bash
-➜ CTRL + C
+~ npm run dev                      # Inicia o servidor de desenvolvimento
 ```

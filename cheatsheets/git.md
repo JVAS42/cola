@@ -94,7 +94,7 @@ ordem: 10
 ```bash
 🔴🟡🟢
 ~ git log --oneline #Mostra todos os commits
-~ git log --p # Mostra commit com mais detalhes
+~ git log -p # Mostra commit com mais detalhes
 ~ git log --graph # Mostra a linha do tempo dos commits
 ~ git log --format "..." # Mostra commits detalhados
 ~ git log --help # Ajuda sobre os comandos

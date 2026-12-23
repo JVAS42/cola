@@ -25,5 +25,5 @@ Em português, explique [ASSUNTO], focando em [TÓPICOS], para quem nunca viu o 
 Sem rever, escreva 3 linhas explicando o assunto. Cole no chat do caderno, já configurado com o [prompt 02](02-estudo-ativo.md):
 
 ```text
-Esta é minha explicação de [ASSUNTO] depois do primeiro contato: [3 linhas]. Aponte o que está errado ou faltando e comece a me perguntar por aí.
+Esta é minha explicação de [ASSUNTO] depois do primeiro contato: [MINHA EXPLICAÇÃO, em 3 linhas]. Aponte o que está errado ou faltando e comece a me perguntar por aí.
 ```

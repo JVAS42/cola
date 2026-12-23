@@ -1,8 +1,13 @@
-# 05 · Artigos e tese
+---
+titulo: "Artigos e tese"
+descricao: "Ler artigos criticamente e defender uma tese."
+onde: NotebookLM
+ordem: 5
+---
 
 **Onde:** NotebookLM, com os artigos como fontes (busque-os com o [prompt 01](01-buscar-fontes.md), objetivo "artigo/tese").
 
-**Como:** em *Configurar chat → Personalizado*, cole as *Instruções*. Depois use as mensagens abaixo, na ordem.
+**Como:** em *Configurar chat → Personalizado*, cole as *Instruções*. Depois use os modos ficha, comparar e tese, nessa ordem.
 
 ## Instruções (cole uma vez)
 
@@ -33,18 +38,24 @@ Peça que eu escreva a tese em uma frase. Atue como banca, um ataque por vez:
 Faça-me reescrever até resistir. Então gere o CADERNO DE TESE: tese, evidências a favor, contrárias, limitações, incertezas, próximos passos.
 ```
 
-## Mensagens (na ordem)
+## Modo ficha
 
 ```text
 Modo ficha: [TÍTULO DO ARTIGO]
 ```
 
+## Modo comparar
+
 ```text
 Modo comparar: todos os artigos sobre [RECORTE]
 ```
 
+## Modo tese
+
 ```text
-Modo tese. Meu tema é [TEMA] e minha primeira hipótese é: [1 frase]
+Modo tese. Meu tema é [TEMA] e minha primeira hipótese é: [HIPÓTESE, em 1 frase]
 ```
+
+## Guardar o que produzi
 
 Salve cada ficha como nota e **converta em fonte**: nas próximas conversas o orientador usa o que você já produziu. Desmarque as notas quando quiser só a literatura original.

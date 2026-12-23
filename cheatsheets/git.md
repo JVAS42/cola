@@ -118,7 +118,7 @@ ordem: 10
 ```bash
 🔴🟡🟢
 ~ git stash # Guarda estado
-~ git stash pod # Pega estado
+~ git stash pop # Recupera o último estado e o remove da lista
 ~ git stash list # Lista estados
 ~ git stash clear # Limpa estado
 ~ git stash push -m "<MENSAGEM>" # Lista commits

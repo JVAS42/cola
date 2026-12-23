@@ -1,5 +1,7 @@
 ---
 import '@/styles/global.css';
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import mono from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
 import Busca from '@/components/Busca.tsx';
 import Logo from '@/components/Logo.astro';
 import MenuMovel from '@/components/MenuMovel.tsx';
@@ -23,6 +25,8 @@ const promptsAtivo = Astro.url.pathname.startsWith(`${RAIZ}prompts/`);
     <title>{titulo ? `${titulo} | Cola` : 'Cola'}</title>
     <meta name="description" content={descricao} />
     <meta name="theme-color" content="#09090b" />
+    {/* Sem isto, o texto muda de linha quando a fonte termina de carregar. */}
+    {[inter, mono].map((fonte) => <link rel="preload" as="font" type="font/woff2" href={fonte} crossorigin />)}
     <link rel="icon" type="image/svg+xml" href={`${RAIZ}favicon.svg`} />
     <script is:inline>
       // Antes da primeira pintura, para a página não piscar no tema errado.

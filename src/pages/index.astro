@@ -1,0 +1,50 @@
+---
+import CartaoLink from '@/components/CartaoLink.astro';
+import Layout from '@/layouts/Layout.astro';
+import { listarGuias, listarPrompts, porCategoria } from '@/lib/site';
+
+const guias = await listarGuias();
+const prompts = await listarPrompts();
+const estudando = guias.find((g) => g.progresso?.atual);
+const rodape = ({ progresso, cartoes }: (typeof guias)[number]) =>
+  progresso ? `${progresso.feitos} de ${progresso.total} estudados` : `${cartoes.length} tópicos`;
+const secoes = [
+  ...porCategoria(guias).map(([nome, itens]) => ({
+    nome,
+    itens: itens.map((g) => ({ href: g.url, titulo: g.titulo, descricao: g.descricao, rodape: rodape(g) })),
+  })),
+  {
+    nome: 'Prompts',
+    itens: prompts.map((p) => ({ href: p.url, titulo: p.titulo, descricao: p.descricao, rodape: p.onde })),
+  },
+];
+---
+
+<Layout descricao="Comandos para copiar e prompts para preencher.">
+  <h1>Comandos para copiar, prompts para preencher</h1>
+  {
+    estudando?.progresso && (
+      <p class="mt-2 text-descricao">
+        Estou em:{' '}
+        <a
+          href={estudando.urlAtual ?? estudando.url}
+          class="text-foreground underline decoration-border-hover underline-offset-3 hover:decoration-current"
+        >
+          {estudando.progresso.atual}
+        </a>
+      </p>
+    )
+  }
+  {
+    secoes.map(({ nome, itens }) => (
+      <section class="mt-8">
+        <h2 class="rotulo mb-3">{nome}</h2>
+        <ul class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {itens.map((item) => (
+            <CartaoLink {...item} />
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Layout>

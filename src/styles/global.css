@@ -78,6 +78,8 @@
 @layer base {
   * {
     border-color: var(--border-default);
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-hover) transparent;
   }
   html {
     scroll-padding-top: 72px;

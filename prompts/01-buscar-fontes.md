@@ -40,7 +40,7 @@ Assunto: [ASSUNTO]
 Tópicos: [TÓPICOS]
 Meu nível: [iniciante | intermediário | avançado]
 Objetivo: [entender do zero | projeto | concurso | artigo/tese]
-Idiomas aceitos: [português e inglês]
+Idiomas aceitos: [= português e inglês]
 ```
 
 > Abra os links antes de confiar: IA ainda erra endereço, mesmo quando pedimos verificação.

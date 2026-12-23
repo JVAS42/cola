@@ -14,8 +14,9 @@ const TABELA_LARGA = /^\|(?:[^|\n]*\|){4,}\s*$/m;
 
 /** `~ a || ~ b # descrição` vira uma linha por alternativa; quem não tem descrição herda a última. */
 function lerComando(linha: string): Linha[] {
+  // `#(`, `#{` e `#"` são sintaxe do Clojure, não descrição.
   const partes = linha.slice(2).split(/\s*\|\|\s*~\s+/).map((parte) => {
-    const [, comando, descricao = ''] = parte.match(/^(.*?)(?:\s+#\s*(.*))?$/)!;
+    const [, comando, descricao = ''] = parte.match(/^(.*?)(?:\s+#(?![({"])\s*(.*))?$/)!;
     return { comando: comando.trim(), descricao: descricao.trim() };
   });
   const ultima = partes[partes.length - 1].descricao;

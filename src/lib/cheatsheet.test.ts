@@ -32,6 +32,11 @@ test('linhas com til são copiáveis em qualquer linguagem', () => {
   assert.deepEqual(bloco, { tipo: 'comandos', linhas: [{ comando: 'df.head()', descricao: 'Primeiras linhas' }] });
 });
 
+test('#( do Clojure faz parte do comando', () => {
+  const [bloco] = lerGuia('## G\n```clojure\n~ (map #(* % %) [1 2])  # Quadrados\n```')[0].cartoes[0].blocos;
+  assert.deepEqual(bloco, { tipo: 'comandos', linhas: [{ comando: '(map #(* % %) [1 2])', descricao: 'Quadrados' }] });
+});
+
 test('código que não é comando fica inteiro', () => {
   const [grupo] = lerGuia('## G\n### C\n```python\n🔴🟡🟢\n# oi\nx = 1\n```');
   assert.deepEqual(grupo.cartoes[0].blocos, [{ tipo: 'codigo', lang: 'python', codigo: '# oi\nx = 1' }]);

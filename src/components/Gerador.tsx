@@ -54,7 +54,7 @@ export default function Gerador({ arquivo, titulo, trechos }: Props) {
 
   return (
     <Tabs value={aba} onValueChange={trocarAba} className="mt-6 gap-4">
-      <div className="overflow-x-auto border-b">
+      <div className="overflow-x-auto overflow-y-hidden border-b">
         <TabsList variant="line" aria-label="Partes do prompt" className="gap-4">
           {[...blocos.map((b) => [b.id!, b.titulo!]), [COMPLETO, 'Arquivo completo']].map(([id, nome]) => (
             <TabsTrigger key={id} value={id} aria-controls="previa" className="px-0 text-[13px]">

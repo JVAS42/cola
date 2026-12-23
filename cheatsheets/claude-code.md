@@ -1,6 +1,6 @@
 ---
 titulo: "Claude Code"
-descricao: "Instalação, login, comandos, atalhos e exemplos de uso."
+descricao: "Instalação, comandos, atalhos, escolha do modelo e Skills."
 icone: claudecode
 ---
 
@@ -246,6 +246,66 @@ Use quando a tarefa mexe em vários arquivos.
 ~ implemente o plano, rode os testes e corrija as falhas  # 3. Implementar
 ```
 
+## Skills
+
+### Antes de instalar uma Skill
+
+Uma Skill é uma pasta com um arquivo `SKILL.md`, que ensina o Claude a fazer uma tarefa.
+
+- Instale só de quem você confia: uma Skill pode rodar comandos no seu computador.
+- Abra no GitHub o `SKILL.md` e a pasta `scripts/`, se houver, e leia antes.
+- O repositório tem a pasta `.claude-plugin`? Instale pelo Claude Code. Se não tem, copie a pasta da Skill.
+- Para começar, use as [Skills da Anthropic](https://github.com/anthropics/skills).
+
+### Instalar Skills pelo Claude Code
+
+Dentro da sessão. Para outro repositório, troque `anthropics/skills` por `<DONO>/<REPOSITORIO>`.
+
+```text
+~ /plugin marketplace add anthropics/skills               # 1. Cadastra o repositório do GitHub
+~ /plugin                                                 # 2. Mostra os pacotes que ele oferece
+~ /plugin install example-skills@anthropic-agent-skills   # 3. Instala um pacote
+~ /reload-plugins                                         # 4. Carrega sem reiniciar
+```
+
+### Copiar uma Skill no Windows
+
+No PowerShell, com o Git instalado. O exemplo usa a Skill `webapp-testing`.
+
+```powershell
+~ git clone --depth 1 https://github.com/anthropics/skills.git skills-temp        # 1. Baixa o repositório
+~ mkdir -Force "$HOME\.claude\skills"                                             # 2. Cria a pasta das Skills
+~ Copy-Item -Recurse skills-temp\skills\webapp-testing "$HOME\.claude\skills\"    # 3. Copia a Skill
+~ Remove-Item -Recurse -Force skills-temp                                         # 4. Apaga o que foi baixado
+```
+
+Para valer só em um projeto, copie para `.claude\skills\` na raiz dele.
+
+### Copiar uma Skill no macOS, Linux ou WSL
+
+```bash
+~ git clone --depth 1 https://github.com/anthropics/skills.git skills-temp   # 1. Baixa o repositório
+~ mkdir -p ~/.claude/skills                                                  # 2. Cria a pasta das Skills
+~ cp -r skills-temp/skills/webapp-testing ~/.claude/skills/                  # 3. Copia a Skill
+~ rm -rf skills-temp                                                         # 4. Apaga o que foi baixado
+```
+
+Para valer só em um projeto, copie para `.claude/skills/` na raiz dele.
+
+### Usar e remover Skills
+
+O Claude usa a Skill sozinho quando o pedido combina com ela. Para chamar direto, digite `/` e o nome da pasta.
+
+```text
+~ /skills                                                  # Lista as Skills instaladas
+~ /webapp-testing teste o login em localhost:3000          # Chama uma Skill copiada
+~ /example-skills:webapp-testing teste o login             # Chama uma Skill de um pacote
+~ /reload-skills                                           # Procura de novo, se ela não aparecer
+~ /plugin uninstall example-skills@anthropic-agent-skills  # Remove um pacote
+```
+
+Para remover uma Skill copiada, apague a pasta dela.
+
 ## Exemplos de uso
 
 ### Entender um projeto
@@ -313,6 +373,9 @@ Adicione um filtro por data na lista de pedidos.
 - [Problemas na instalação e no login](https://code.claude.com/docs/pt/troubleshoot-install)
 - [Comandos da sessão](https://code.claude.com/docs/pt/commands)
 - [Comandos de terminal](https://code.claude.com/docs/pt/cli-reference)
+- [Modelos e esforço](https://code.claude.com/docs/pt/model-config)
+- [Skills](https://code.claude.com/docs/pt/skills)
+- [Instalar pacotes de Skills](https://code.claude.com/docs/pt/plugins/install)
 - [Fluxos de trabalho comuns](https://code.claude.com/docs/pt/common-workflows)
 - [Nunca usou um terminal?](https://code.claude.com/docs/pt/terminal-guide)
 - [Curso gratuito Claude Code 101](https://academy.claude.com/courses/claude-code-101) (em inglês)

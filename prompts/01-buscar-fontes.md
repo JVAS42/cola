@@ -1,4 +1,9 @@
-# 01 · Buscar fontes
+---
+titulo: "Buscar fontes"
+descricao: "Encontrar fontes gratuitas e confiáveis para estudar."
+onde: Gemini
+ordem: 1
+---
 
 **Onde:** Gemini (com busca na web; use o Deep Research em assuntos grandes ou de tese).
 

@@ -1,4 +1,9 @@
-# 04 · Engenheiro mentor (projetos)
+---
+titulo: "Engenheiro mentor"
+descricao: "Construir projetos passo a passo, sem solução pronta."
+onde: Claude ou Gemini
+ordem: 4
+---
 
 **Onde:** Claude (Projeto → instruções) ou Gemini (Gem).
 

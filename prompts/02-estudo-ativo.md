@@ -1,4 +1,9 @@
-# 02 · Estudo ativo e anotações
+---
+titulo: "Estudo ativo e anotações"
+descricao: "Aprender respondendo perguntas e gerar anotações."
+onde: NotebookLM
+ordem: 2
+---
 
 **Onde:** NotebookLM (hoje chamado Gemini Notebook), com as fontes do [prompt 01](01-buscar-fontes.md).
 

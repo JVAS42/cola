@@ -1,4 +1,9 @@
-# 06 · Concursos de TI
+---
+titulo: "Concursos de TI"
+descricao: "Treinar com provas da banca."
+onde: NotebookLM
+ordem: 6
+---
 
 **Onde:** NotebookLM.
 

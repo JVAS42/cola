@@ -1,4 +1,9 @@
-# 03 · Vídeo ou podcast (primeiro contato)
+---
+titulo: "Vídeo ou podcast"
+descricao: "Ter o primeiro contato com um assunto novo."
+onde: NotebookLM
+ordem: 3
+---
 
 **Onde:** NotebookLM → Estúdio → Resumo em vídeo ou em áudio → *Personalizar*.
 

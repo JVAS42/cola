@@ -1,0 +1,17 @@
+---
+import comoUsar from '../../../prompts/_como-usar.md?raw';
+import CartaoLink from '@/components/CartaoLink.astro';
+import Layout from '@/layouts/Layout.astro';
+import { html, listarPrompts } from '@/lib/site';
+
+const prompts = await listarPrompts();
+---
+
+<Layout titulo="Prompts" descricao="Preencha os campos, copie ou baixe em Markdown.">
+  <h1>Prompts</h1>
+  <p class="mt-1 text-descricao">Preencha os campos, copie ou baixe em Markdown.</p>
+  <ul class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+    {prompts.map((p) => <CartaoLink href={p.url} titulo={p.titulo} descricao={p.descricao} rodape={p.onde} />)}
+  </ul>
+  <div class="md mt-8 max-w-[72ch]" set:html={html(comoUsar, 'prompts')} />
+</Layout>

@@ -150,3 +150,76 @@ Com `-p`, ele responde e sai, sem abrir a sessão.
 ~ agy mcp add <NOME> <URL>        # Conecta uma ferramenta externa (MCP)
 ~ agy mcp list                    # Lista as ferramentas conectadas
 ```
+
+## Dentro da sessão
+
+### Escrever o pedido
+
+```text
+~ explique @src/app.js            # @ aponta um arquivo
+~ ! npm test                      # ! no campo vazio roda o comando e mostra o resultado
+~ /                               # Lista os comandos e as Skills
+~ ?                               # Mostra os atalhos
+```
+
+### Conversa e sessões
+
+```text
+~ /clear                          # Começa outra conversa (use ao trocar de tarefa)
+~ /compact                        # Resume a conversa para liberar espaço
+~ /context                        # Mostra quanto espaço já foi usado
+~ /resume                         # Volta a uma conversa antiga
+~ /rename <NOME>                  # Dá nome à sessão
+~ /rewind                         # Volta a conversa a um ponto anterior
+~ /btw <PERGUNTA>                 # Pergunta rápida, sem entrar na conversa
+~ /copy                           # Copia a última resposta
+~ /exit                           # Sai
+```
+
+### Configurações
+
+```text
+~ /model                          # Troca o modelo
+~ /effort                         # Ajusta quanto ele pensa antes de responder
+~ /permissions                    # Libera ou bloqueia ações
+~ /mcp                            # Gerencia ferramentas externas
+~ /usage                          # Mostra o consumo do plano
+~ /antigravity-guide <PERGUNTA>   # Tira dúvidas pela documentação oficial
+~ /help                           # Mostra a ajuda
+```
+
+### Planejar e revisar
+
+```text
+~ /plan <TAREFA>                  # Pede um plano antes de mexer no código
+~ /grill-me <TAREFA>              # Ele faz perguntas até entender o que você quer
+~ /artifact                       # Abre os planos e relatórios que ele criou
+~ /diff                           # Mostra o que mudou
+```
+
+### Atalhos de teclado
+
+| Tecla | O que faz |
+|-------|-----------|
+| `Esc` | Interrompe o Antigravity |
+| `Esc` `Esc` | Limpa o campo; vazio, abre a conversa para voltar atrás |
+| `Shift+Tab` | Troca o modo de permissão |
+| `Ctrl+J` | Pula linha |
+| `Ctrl+V` | Cola uma imagem ou um vídeo |
+| `Ctrl+O` | Mostra os detalhes do que ele fez |
+| `Ctrl+R` | Abre o plano para revisar |
+| `Ctrl+B` `Ctrl+B` | Deixa o comando rodando em segundo plano |
+| `Ctrl+C` | Interrompe; parado, duas vezes sai |
+
+### Atalhos do aplicativo
+
+No macOS, use `Cmd` no lugar de `Ctrl`.
+
+| Tecla | O que faz |
+|-------|-----------|
+| `Ctrl+N` | Começa outra conversa |
+| `Ctrl+K` | Busca conversas |
+| `Ctrl+P` | Busca arquivos |
+| `Ctrl+L` | Vai para o campo de mensagem |
+| `Ctrl+/` | Escolhe o modelo |
+| `Ctrl+J` | Mostra ou esconde o terminal |

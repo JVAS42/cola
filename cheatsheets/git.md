@@ -106,11 +106,9 @@ ordem: 10
 
 ```bash
 🔴🟡🟢
-~ git log --oneline
-~ git log --p
-~ git log --graph
-~ git log --format "..."
-~ git log --help 
+~ git diff # Mudanças ainda não adicionadas
+~ git diff --staged # Mudanças prontas para o commit
+~ git diff <BRANCH_A> <BRANCH_B> # Diferença entre duas branches
 ```
 
 ### Guardar mudanças (stash)

@@ -47,13 +47,12 @@ export default function Busca({ raiz }: { raiz: string }) {
       <Button
         variant="outline"
         onClick={() => setAberta(true)}
-        aria-label="Buscar guias, comandos e prompts"
         aria-keyshortcuts="Control+K"
         className="size-11 border-transparent bg-transparent px-0 font-normal text-muted-foreground hover:border-border-hover md:h-9 md:w-full md:max-w-sm md:justify-start md:border-border md:bg-card md:px-3"
       >
         <SearchIcon aria-hidden="true" />
-        <span className="hidden md:inline">Buscar…</span>
-        <Kbd className="ml-auto hidden md:inline-flex">Ctrl+K</Kbd>
+        <span className="sr-only md:not-sr-only">Buscar…</span>
+        <Kbd aria-hidden="true" className="ml-auto hidden md:inline-flex">Ctrl+K</Kbd>
       </Button>
       <Dialog open={aberta} onOpenChange={mudarAbertura}>
         <DialogContent showCloseButton={false} className="gap-0 overflow-hidden rounded-[10px] bg-popover p-0 sm:max-w-[560px]">

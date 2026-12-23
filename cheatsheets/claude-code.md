@@ -42,3 +42,73 @@ Feche e abra o terminal antes.
 ```
 
 Se aparecer que `claude` não foi encontrado, veja a [solução de problemas](https://code.claude.com/docs/pt/troubleshoot-install).
+
+## Primeiro acesso
+
+### Fazer login
+
+1. Entre na pasta do projeto e rode `claude`.
+2. O navegador abre sozinho. Se não abrir, aperte `C` para copiar o endereço.
+3. Entre na sua conta. Se o navegador mostrar um código, cole no terminal.
+
+```bash
+~ cd <PASTA_DO_PROJETO>           # Entra no projeto
+~ claude                          # Abre o Claude Code e pede o login na primeira vez
+~ claude auth status --text       # Mostra com qual conta estou
+```
+
+### Preparar o projeto
+
+Dentro do Claude Code:
+
+```text
+~ /init                           # Lê o projeto e cria o CLAUDE.md, com instruções para o Claude
+~ /memory                         # Abre o CLAUDE.md para editar
+~ /config                         # Abre as preferências
+~ /theme                          # Troca as cores
+~ /terminal-setup                 # Ativa Shift+Enter para pular linha, se não funcionar
+```
+
+### Exemplo de CLAUDE.md
+
+Fica na raiz do projeto e é lido em toda sessão. Prefira regras curtas e fáceis de conferir.
+
+```markdown
+# Projeto
+
+- Instalar: `npm install`
+- Testar antes de cada commit: `npm test`
+- Usar 2 espaços de indentação
+- As rotas ficam em `src/api/`
+- Mensagens de commit em português
+```
+
+### Modos de permissão
+
+Definem o que o Claude faz sem perguntar. `Shift+Tab` troca o modo.
+
+| Modo | Sem perguntar |
+|------|---------------|
+| `default` | Só lê os arquivos do projeto |
+| `acceptEdits` | Também edita arquivos |
+| `plan` | Lê e propõe um plano antes de mexer |
+| `auto` | Tudo, com verificação de segurança automática |
+
+Nas versões atuais, a sessão começa em `auto`. Para aprovar cada passo enquanto aprende:
+
+```bash
+~ claude --permission-mode default   # Pergunta antes de editar ou executar
+```
+
+### Liberar e bloquear ações
+
+Salve como `.claude/settings.json` no projeto, ou use `/permissions`.
+
+```json
+{
+  "permissions": {
+    "allow": ["Bash(npm test)"],
+    "deny": ["Read(./.env)"]
+  }
+}
+```

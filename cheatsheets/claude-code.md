@@ -209,6 +209,43 @@ Com `-p`, ele responde e sai, sem abrir a sessão.
 | `Ctrl+B` | Deixa a tarefa rodando em segundo plano |
 | `Ctrl+C` | Interrompe ou limpa o campo; de novo, sai |
 
+## Uso
+
+| Atividade | Modelo | Esforço |
+|-----------|--------|---------|
+| Dia a dia | Sonnet | `medium` ou `high` |
+| Código | Opus | `high` ou `xhigh` |
+| Tarefa longa e complexa | Fable | Padrão |
+| Lote de até 200 arquivos | Haiku ou Sonnet | `low` |
+
+Esforço é quanto ele pensa antes de responder. Mais esforço demora mais e gasta mais do plano.
+
+```text
+~ /model                          # Escolhe o modelo e o esforço pelas setas
+~ /model opus                     # Troca o modelo (sonnet, opus, fable ou haiku)
+~ /effort high                    # Troca o esforço (low, medium, high, xhigh ou max)
+```
+
+A escolha fica salva para as próximas sessões. Para valer só na atual, aperte `s` no menu do `/model`.
+
+```bash
+~ claude --model opus --effort xhigh   # Abre já com o modelo e o esforço
+```
+
+### Explorar, planejar e implementar
+
+Use quando a tarefa mexe em vários arquivos.
+
+1. **Explorar:** aperte `Shift+Tab` até `plan`. Ele lê o projeto sem editar nada.
+2. **Planejar:** peça o plano, leia e corrija antes de aprovar.
+3. **Implementar:** aprove o plano e peça os testes no fim.
+
+```text
+~ explique como funciona o login em @src/auth/            # 1. Explorar
+~ /plan adicione login com o Google, sem mudar o atual    # 2. Planejar
+~ implemente o plano, rode os testes e corrija as falhas  # 3. Implementar
+```
+
 ## Exemplos de uso
 
 ### Entender um projeto

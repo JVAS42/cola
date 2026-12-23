@@ -1,28 +1,13 @@
-<h1 align="center"> Módulo 7 · Deep Learning & IA Generativa 🧠 </h1>
-
-<p align="center"> <a href="../README.md">⬅ Índice</a> · 📅 Semana 6/2029 a 22/2029 · 📚 Engenharia de IA </p>
-
-✅ estudado · 📍 estou aqui · ⬜ a estudar
-
-| ✔ | Semana | Assunto | Inglês |
-|---|--------|---------|--------|
-| ⬜ | 6–7/2029 | Redes Neurais do Zero | TOEFL |
-| ⬜ | 8/2029 | PyTorch | TOEFL |
-| ⬜ | 9/2029 | Treinamento de Redes Profundas | TOEFL |
-| ⬜ | 10/2029 | CNNs & Visão | TOEFL |
-| ⬜ | 11/2029 | RNN, LSTM & Sequências | TOEFL |
-| ⬜ | 12–13/2029 | Atenção & Transformers | TOEFL |
-| ⬜ | 14/2029 | NLP & Hugging Face | TOEFL |
-| ⬜ | 15/2029 | LLMs via API & Prompt | TOEFL |
-| ⬜ | 16–17/2029 | RAG | TOEFL |
-| ⬜ | 18/2029 | Agentes, Avaliação & Segurança | TOEFL |
-| ⬜ | 19–22/2029 | Projeto: LLM Zoomcamp | TOEFL |
-
+---
+titulo: "Módulo 7: Deep Learning e IA Generativa"
+descricao: "PyTorch, Transformers, LLMs, RAG e agentes."
+categoria: Roteiro de estudos
+ordem: 107
 ---
 
-<h2 align="center"> Parte 1: Deep Learning </h2>
+## Parte 1: Deep Learning
 
-<h3 align="center"> Redes Neurais do Zero </h3>
+### Redes Neurais do Zero
 
 ```python
 🔴🟡🟢
@@ -38,7 +23,7 @@ W1 -= lr * X.T @ dz1; b1 -= lr * dz1.sum(0)
 # Perceptron: só separa linearmente · sem ativação, MLP vira uma reta
 ```
 
-<h3 align="center"> PyTorch </h3>
+### PyTorch
 
 ```python
 🔴🟡🟢
@@ -61,7 +46,7 @@ model.eval()
 with torch.no_grad(): ...            # avaliação
 ```
 
-<h3 align="center"> Treinamento de Redes Profundas </h3>
+### Treinamento de Redes Profundas
 
 ```python
 🔴🟡🟢
@@ -74,7 +59,7 @@ nn.Dropout(0.2); nn.BatchNorm1d(32)
 # Loss NaN: lr alta ou entrada sem normalizar
 ```
 
-<h3 align="center"> CNNs & Visão </h3>
+### CNNs & Visão
 
 ```python
 🔴🟡🟢
@@ -90,7 +75,7 @@ for p in m.parameters(): p.requires_grad = False
 m.fc = nn.Linear(m.fc.in_features, n_classes)
 ```
 
-<h3 align="center"> RNN, LSTM & Sequências </h3>
+### RNN, LSTM & Sequências
 
 ```python
 🔴🟡🟢
@@ -102,7 +87,7 @@ saida, (h, c) = lstm(x)             # x: (lote, tempo, features)
 # Seq2seq: encoder resume, decoder gera
 ```
 
-<h3 align="center"> Atenção & Transformers </h3>
+### Atenção & Transformers
 
 ```python
 🔴🟡🟢
@@ -116,9 +101,9 @@ def atencao(Q, K, V, mask=None):
 # Encoder (BERT, entende) · Decoder com máscara causal (GPT, gera)
 ```
 
-<h2 align="center"> Parte 2: LLMs & Aplicações de IA </h2>
+## Parte 2: LLMs & Aplicações de IA
 
-<h3 align="center"> NLP & Hugging Face </h3>
+### NLP & Hugging Face
 
 ```python
 🔴🟡🟢
@@ -132,20 +117,17 @@ tok("Olá mundo")["input_ids"]          # texto -> tokens
 # Ordem de tentativa: prompt -> RAG -> fine-tuning
 ```
 
-<h3 align="center"> LLMs via API & Engenharia de Prompt </h3>
+### LLMs via API & Engenharia de Prompt
 
-```bash
-🔴🟡🟢
-Prompt: papel + contexto + tarefa + formato de saída + exemplos
-Few-shot = dar exemplos · Chain-of-thought = pedir raciocínio passo a passo
-Saída estruturada: esquema JSON e VALIDE a resposta
-Tool calling: o modelo pede a função; SEU código executa e devolve
-Custo = tokens de entrada + saída · Latência: streaming, modelo menor, cache
-Produção: timeout, retry com backoff, limite de tokens
-Chave da API só no servidor, em variável de ambiente
-```
+- Prompt: papel + contexto + tarefa + formato de saída + exemplos
+- Few-shot = dar exemplos · Chain-of-thought = pedir raciocínio passo a passo
+- Saída estruturada: esquema JSON e VALIDE a resposta
+- Tool calling: o modelo pede a função; SEU código executa e devolve
+- Custo = tokens de entrada + saída · Latência: streaming, modelo menor, cache
+- Produção: timeout, retry com backoff, limite de tokens
+- Chave da API só no servidor, em variável de ambiente
 
-<h3 align="center"> RAG </h3>
+### RAG
 
 ```sql
 🔴🟡🟢
@@ -158,22 +140,37 @@ SELECT texto FROM chunk ORDER BY emb <=> :pergunta LIMIT 5;   -- distância de c
 -- Avaliar separado: recuperação (hit rate, MRR) e resposta (fidelidade às fontes)
 ```
 
-<h3 align="center"> Agentes, Avaliação & Segurança </h3>
+### Agentes, Avaliação & Segurança
 
-```bash
-🔴🟡🟢
-Agente = LLM em laço: decide, usa ferramenta, observa, repete (com limite)
-Evals: conjunto fixo de casos, rodado a cada mudança
-LLM-as-judge: um modelo dá nota por rubrica (confira amostras com humano)
-Guardrails: validar entrada e saída
-Prompt injection: texto de usuário/documento tenta virar instrução
-Defesa: mínimo privilégio, aprovar ações perigosas, tratar saída como não confiável
-Referência: OWASP Top 10 para aplicações com LLM
-```
+- Agente = LLM em laço: decide, usa ferramenta, observa, repete (com limite)
+- Evals: conjunto fixo de casos, rodado a cada mudança
+- LLM-as-judge: um modelo dá nota por rubrica (confira amostras com humano)
+- Guardrails: validar entrada e saída
+- Prompt injection: texto de usuário/documento tenta virar instrução
+- Defesa: mínimo privilégio, aprovar ações perigosas, tratar saída como não confiável
+- Referência: OWASP Top 10 para aplicações com LLM
 
----
-
-<h3 align="center"> 🛠️ Projetos </h3>
+## Projetos
 
 - **Prático:** ingestão e indexação de documentos, busca vetorial/híbrida (pgvector), avaliação de recuperação e respostas, interface web, monitoramento e defesa contra prompt injection.
 - **Integrador:** projeto final do LLM Zoomcamp (DataTalks.Club).
+
+## Progresso
+
+Semana 6/2029 a 22/2029. Livro: Engenharia de IA.
+
+✅ estudado, 📍 estou aqui, ⬜ a estudar.
+
+| ✔ | Semana | Assunto | Inglês |
+|---|--------|---------|--------|
+| ⬜ | 6–7/2029 | Redes Neurais do Zero | TOEFL |
+| ⬜ | 8/2029 | PyTorch | TOEFL |
+| ⬜ | 9/2029 | Treinamento de Redes Profundas | TOEFL |
+| ⬜ | 10/2029 | CNNs & Visão | TOEFL |
+| ⬜ | 11/2029 | RNN, LSTM & Sequências | TOEFL |
+| ⬜ | 12–13/2029 | Atenção & Transformers | TOEFL |
+| ⬜ | 14/2029 | NLP & Hugging Face | TOEFL |
+| ⬜ | 15/2029 | LLMs via API & Prompt | TOEFL |
+| ⬜ | 16–17/2029 | RAG | TOEFL |
+| ⬜ | 18/2029 | Agentes, Avaliação & Segurança | TOEFL |
+| ⬜ | 19–22/2029 | Projeto: LLM Zoomcamp | TOEFL |

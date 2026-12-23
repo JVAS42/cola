@@ -223,3 +223,43 @@ No macOS, use `Cmd` no lugar de `Ctrl`.
 | `Ctrl+L` | Vai para o campo de mensagem |
 | `Ctrl+/` | Escolhe o modelo |
 | `Ctrl+J` | Mostra ou esconde o terminal |
+
+## Uso
+
+| Atividade | Modelo | Esforço |
+|-----------|--------|---------|
+| Dia a dia | Gemini Helium | `medium` ou `high` |
+| Código | Gemini Neon | `high` ou `xhigh` |
+| Tarefa longa e complexa | Gemini Carbon | `high` |
+| Lote de até 200 arquivos | Gemini Helium | `low` |
+
+Esforço é quanto ele pensa antes de responder. Mais esforço demora mais e gasta mais do plano.
+
+- **Plano gratuito:** tem o Gemini Helium e o Gemini Hydrogen. Para código, use o Helium em `high` ou `xhigh`.
+- **Planos pagos:** têm também o Orchestrator, em que um modelo planeja e outro mais rápido executa. A documentação o recomenda para a maior parte do desenvolvimento.
+
+```text
+~ /model                          # Escolhe o modelo e o esforço pelas setas
+~ /effort high                    # Troca o esforço (low, medium, high ou xhigh)
+~ /model <MODELO> <PEDIDO>        # Usa outro modelo só neste pedido
+```
+
+A escolha fica salva para as próximas sessões.
+
+```bash
+~ agy --model gemini-4-neon-xhigh   # Abre já com o modelo e o esforço
+```
+
+### Explorar, planejar e implementar
+
+Use quando a tarefa mexe em vários arquivos.
+
+1. **Explorar:** aperte `Shift+Tab` até `plan`. Ele lê o projeto antes de editar.
+2. **Planejar:** peça o plano, abra com `Ctrl+R` e corrija antes de aprovar.
+3. **Implementar:** aprove o plano e peça os testes no fim.
+
+```text
+~ explique como funciona o login em @src/auth/            # 1. Explorar
+~ /plan adicione login com o Google, sem mudar o atual    # 2. Planejar
+~ implemente o plano, rode os testes e corrija as falhas  # 3. Implementar
+```

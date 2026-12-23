@@ -1,6 +1,7 @@
 ---
 titulo: "Docker"
 descricao: "Imagens, containers e Compose com MySQL."
+icone: docker
 ---
 
 ## Containers

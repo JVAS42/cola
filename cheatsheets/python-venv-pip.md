@@ -1,6 +1,7 @@
 ---
-titulo: "venv, pip e requirements.txt"
-descricao: "Ambientes virtuais e pacotes do Python."
+titulo: "pip e venv"
+descricao: "Ambientes virtuais, pacotes e requirements.txt."
+icone: pypi
 ---
 
 ## venv: ambientes virtuais

@@ -12,7 +12,7 @@ export async function listarGuias() {
   return entradas.map(({ id, data, body = '' }) => {
     const grupos = lerGuia(body);
     const cartoes = grupos.flatMap((g) => g.cartoes);
-    return { id, ...data, url: `${RAIZ}cheatsheets/${id}/`, grupos, cartoes };
+    return { id, ...data, url: `${RAIZ}cheatsheets/${id}/`, imagem: `${RAIZ}icones/${id}.svg`, grupos, cartoes };
   });
 }
 export type Guia = Awaited<ReturnType<typeof listarGuias>>[number];

@@ -1,6 +1,7 @@
 ---
 titulo: "Git e GitHub"
 descricao: "Commits, branches, histórico e entregas."
+icone: git
 ---
 
 ## Comandos Básicos

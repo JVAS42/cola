@@ -1,6 +1,7 @@
 ---
 titulo: "React com Vite"
 descricao: "Node.js, criação e execução do projeto."
+icone: react
 ---
 
 ## Instalação

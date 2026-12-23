@@ -1,6 +1,7 @@
 ---
 titulo: "Django"
 descricao: "Instalação, projeto, servidor e aplicações."
+icone: django
 ---
 
 ## Instalação

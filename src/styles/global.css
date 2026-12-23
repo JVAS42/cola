@@ -1,0 +1,229 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Tokens do guia de estilo do Cola */
+:root {
+  color-scheme: light;
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f4f4f5;
+  --border-default: #e4e4e7;
+  --border-hover: #d4d4d8;
+  --text-primary: #111216;
+  --text-secondary: #52525b;
+  /* O guia traz #71717a, que dá 4,4:1 sobre --bg-subtle; ele mesmo exige 4,5:1. */
+  --text-muted: #6d6d76;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.08);
+  --on-accent: #ffffff;
+  --success: #059669;
+  --success-soft: rgba(5, 150, 105, 0.08);
+  --radius-card: 8px;
+  --radius-control: 6px;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #09090b;
+  --bg-surface: #111216;
+  --bg-subtle: #181a20;
+  --border-default: #23262f;
+  --border-hover: #343946;
+  --text-primary: #f4f4f5;
+  --text-secondary: #9ca3af;
+  /* O guia traz #6b7280, que dá de 3,6:1 a 4,1:1; ele mesmo exige 4,5:1. */
+  --text-muted: #808795;
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.12);
+  --on-accent: #09090b;
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.12);
+}
+
+/* Tokens do guia nos nomes que o Tailwind e o shadcn/ui esperam */
+@theme inline {
+  --font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', 'Geist Mono', ui-monospace, monospace;
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--text-primary);
+  --color-card: var(--bg-surface);
+  --color-popover: var(--bg-surface);
+  --color-popover-foreground: var(--text-primary);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--on-accent);
+  --color-secondary: var(--bg-subtle);
+  --color-secondary-foreground: var(--text-primary);
+  --color-muted: var(--bg-subtle);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--bg-subtle);
+  --color-accent-foreground: var(--text-primary);
+  --color-border: var(--border-default);
+  --color-border-hover: var(--border-hover);
+  --color-input: var(--border-default);
+  --color-ring: var(--accent);
+  --color-descricao: var(--text-secondary);
+  --color-selecao: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --radius-sm: 4px;
+  --radius-md: var(--radius-control);
+  --radius-lg: var(--radius-card);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--border-default);
+  }
+  html {
+    scroll-padding-top: 72px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  a,
+  select {
+    touch-action: manipulation;
+  }
+  button {
+    cursor: pointer;
+  }
+  h1 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+  }
+}
+
+/* Fora das camadas de propósito: o foco vale até onde o shadcn usa outline-none. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .rotulo {
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .titulo-card {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+  .card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+
+  /* Texto vindo dos arquivos .md */
+  .md {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+
+    > * + * {
+      margin-top: 8px;
+    }
+    h2,
+    h3 {
+      margin-top: 24px;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    h2:first-child {
+      margin-top: 0;
+    }
+    ul,
+    ol {
+      padding-left: 18px;
+    }
+    ul {
+      list-style: disc;
+    }
+    ol {
+      list-style: decimal;
+    }
+    li::marker {
+      color: var(--text-muted);
+    }
+    li + li {
+      margin-top: 4px;
+    }
+    a {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-decoration-color: var(--border-hover);
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      text-decoration-color: currentColor;
+    }
+    strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    code {
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 12px;
+    }
+    .rolagem {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      text-align: left;
+      overflow-wrap: normal;
+      font-variant-numeric: tabular-nums;
+    }
+    th {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    th,
+    td {
+      padding: 6px 16px 6px 0;
+      border-bottom: 1px solid var(--border-default);
+    }
+    tr:last-child td {
+      border-bottom: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0s !important;
+  }
+}

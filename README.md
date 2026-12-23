@@ -29,7 +29,7 @@ icone: sqlite
 - Cada linha com `~ ` em um bloco de código vira um comando copiável. O texto depois de ` # ` vira a descrição e não é copiado.
 - Blocos sem `~ ` são copiados inteiros.
 - Listas, tabelas e textos aparecem normalmente no card.
-- `icone` é o nome da ferramenta em [simpleicons.org](https://simpleicons.org), em minúsculas e sem espaços. Sem essa linha, a miniatura mostra as iniciais.
+- `icone` é o nome da ferramenta em [simpleicons.org](https://simpleicons.org), em minúsculas e sem espaços. Se o logo não existir lá, acrescente o desenho em `src/lib/icone.ts`. Sem essa linha, a miniatura mostra as iniciais.
 - As ferramentas aparecem em ordem alfabética.
 
 ## Adicionar um prompt

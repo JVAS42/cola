@@ -1,6 +1,15 @@
 import * as marcas from 'simple-icons';
 
-type Marca = { hex: string; path: string; slug: string };
+type Marca = { hex: string; path: string };
+
+/** Logos que o simpleicons.org não tem. Desenho de um traço só, em 24 x 24. */
+const extras: Record<string, Marca> = {
+  // Fonte: github.com/lobehub/lobe-icons (MIT).
+  siAntigravity: {
+    hex: '4285F4',
+    path: 'M21.751 22.607c1.34 1.005 3.35.335 1.508-1.508C17.73 15.74 18.904 1 12.037 1 5.17 1 6.342 15.74.815 21.1c-2.01 2.009.167 2.511 1.507 1.506 5.192-3.517 4.857-9.714 9.715-9.714 4.857 0 4.522 6.197 9.714 9.715z',
+  },
+};
 
 /** Branco sobre cor escura, quase preto sobre cor clara. */
 function corDoDesenho(hex: string) {
@@ -16,7 +25,8 @@ export function miniatura(titulo: string, slug?: string) {
   let hex = '52525b';
   let desenho: string;
   if (slug) {
-    const marca = (marcas as Record<string, Marca>)[`si${slug[0].toUpperCase()}${slug.slice(1)}`];
+    const nome = `si${slug[0].toUpperCase()}${slug.slice(1)}`;
+    const marca = extras[nome] ?? (marcas as Record<string, Marca>)[nome];
     if (!marca) throw new Error(`Ícone "${slug}" não existe. Procure o nome em simpleicons.org ou apague a linha "icone".`);
     hex = marca.hex;
     desenho = `<path transform="translate(6 6) scale(.6667)" fill="${corDoDesenho(hex)}" d="${marca.path}"/>`;

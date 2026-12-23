@@ -8,6 +8,10 @@ test('usa a cor da marca com desenho legível por cima', () => {
   assert.match(miniatura('JavaScript', 'javascript'), /<path[^>]+fill="#111216"/);
 });
 
+test('usa os logos que o simpleicons.org não tem', () => {
+  assert.match(miniatura('Google Antigravity', 'antigravity'), /fill="#4285F4"[^]*<path/);
+});
+
 test('sem ícone, mostra as maiúsculas do título', () => {
   assert.match(miniatura('PowerShell'), />PS<\/text>/);
   assert.match(miniatura('AWS CLI'), />AWS<\/text>/);

@@ -115,3 +115,38 @@ Edite `~/.gemini/antigravity-cli/settings.json`, ou use `/permissions`. Vale par
   }
 }
 ```
+
+## Comandos de terminal
+
+### Abrir e continuar
+
+```bash
+~ agy                             # Abre uma sessão nova
+~ agy -i "explique este projeto"  # Abre já com um pedido
+~ agy -c                          # Continua a última conversa
+~ agy --conversation <ID>         # Abre uma conversa pelo código dela
+~ agy models                      # Lista os modelos da sua conta
+~ agy --model <MODELO>            # Escolhe o modelo
+~ agy --mode plan                 # Começa planejando, sem editar
+~ agy --add-dir <PASTA>           # Inclui outra pasta na sessão
+```
+
+### Usar em scripts
+
+Com `-p`, ele responde e sai, sem abrir a sessão.
+
+```bash
+~ agy -p "explique o arquivo main.py"           # Responde no terminal
+~ agy -p "resuma o que mudou no git diff"       # Resume o que mudou
+~ agy -p "liste as rotas" --output-format json  # Responde em JSON
+~ agy -p "agora detalhe mais" --continue        # Continua a última conversa
+```
+
+### Conta e integrações
+
+```bash
+~ agy login                       # Entra na conta
+~ agy logout                      # Sai da conta
+~ agy mcp add <NOME> <URL>        # Conecta uma ferramenta externa (MCP)
+~ agy mcp list                    # Lista as ferramentas conectadas
+```

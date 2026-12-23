@@ -1,29 +1,15 @@
-<h1 align="center"> Módulo 1 · Fundamentos de Programação e Ferramentas 🐍 </h1>
-
-<p align="center"> <a href="../README.md">⬅ Índice</a> · 📅 Semana 50/2026 a 8/2027 · 📚 Entendendo Algoritmos </p>
-
-✅ estudado · 📍 estou aqui · ⬜ a estudar
-
-| ✔ | Semana | Assunto | Inglês |
-|---|--------|---------|--------|
-| ✅ | 50/2026 | Setup de Ambiente & Git | CIMV 1 |
-| ✅ | 51/2026 | Lógica, Variáveis & Tipos | CIMV 2 |
-| 📍 | 52/2026 | Controle de Fluxo & Repetição | CIMV 3 |
-| ⬜ | 1/2027 | Estruturas de Dados Embutidas | |
-| ⬜ | 2/2027 | Funções, Escopo & Comprehensions | CIMV 4 |
-| ⬜ | 3/2027 | Arquivos, Exceções & Módulos | |
-| ⬜ | 4/2027 | Linux & Linha de Comando | CIMV 5 |
-| ⬜ | 5/2027 | Bash Scripting & Editores | |
-| ⬜ | 6/2027 | Fundamentos de Redes | CIMV 6 |
-| ⬜ | 7–8/2027 | Projeto: Expense Tracker | |
-
+---
+titulo: "Módulo 1: Fundamentos de Programação e Ferramentas"
+descricao: "Python, Linux, shell e redes."
+categoria: Roteiro de estudos
+ordem: 101
 ---
 
-<h2 align="center"> Parte 1: Lógica de Programação & Python </h2>
+## Parte 1: Lógica de Programação & Python
 
-<h3 align="center"> Setup de Ambiente & Git </h3>
+### Setup de Ambiente & Git
 
-<p align="center"> Guias completos: <a href="../Python/venv-pip-requirement.md">venv e pip</a> · <a href="../Git%20e%20GitHub/git-e-github.md">Git e GitHub</a> </p>
+Guias completos: [venv e pip](python-venv-pip.md) · [Git e GitHub](git.md)
 
 ```bash
 🔴🟡🟢
@@ -37,7 +23,7 @@
 ~ git push -u origin <BRANCH>     # Primeiro push da branch
 ```
 
-<h3 align="center"> Lógica, Variáveis & Tipos </h3>
+### Lógica, Variáveis & Tipos
 
 ```python
 🔴🟡🟢
@@ -56,7 +42,7 @@ print(f"{nome} paga R$ {preco:.2f}")   # f-string com 2 casas
 # Cuidado: == compara valor; "is" compara o objeto (use em "x is None")
 ```
 
-<h3 align="center"> Controle de Fluxo & Repetição </h3>
+### Controle de Fluxo & Repetição
 
 ```python
 🔴🟡🟢
@@ -82,7 +68,7 @@ while tentativas < 3:
 breakpoint()         # depurar: n (próxima), s (entra), c (continua), p var, q
 ```
 
-<h3 align="center"> Estruturas de Dados Embutidas </h3>
+### Estruturas de Dados Embutidas
 
 ```python
 🔴🟡🟢
@@ -102,7 +88,7 @@ import copy; d = copy.deepcopy(lista)   # cópia profunda
 # Cuidado: [[0]*3]*3 repete a MESMA linha três vezes
 ```
 
-<h3 align="center"> Funções, Escopo & Comprehensions </h3>
+### Funções, Escopo & Comprehensions
 
 ```python
 🔴🟡🟢
@@ -123,7 +109,7 @@ def contar(n):                        # gerador: produz um por vez
         yield i
 ```
 
-<h3 align="center"> Arquivos, Exceções & Módulos </h3>
+### Arquivos, Exceções & Módulos
 
 ```python
 🔴🟡🟢
@@ -152,62 +138,106 @@ if __name__ == "__main__":      # roda só quando executado direto
     main()
 ```
 
-<h2 align="center"> Parte 2: Linux, Shell & Redes </h2>
+## Parte 2: Linux, Shell & Redes
 
-<h3 align="center"> Linux & Linha de Comando </h3>
+### Linux & Linha de Comando
 
 ```bash
 🔴🟡🟢
-~ pwd; ls -la; cd <PASTA>         # Onde estou, listar, entrar
-~ cp -r a b; mv a b; rm -r a      # Copiar, mover, apagar (sem lixeira!)
-~ cat arq; less arq; tail -f log  # Ler arquivos
+~ pwd                             # Mostra a pasta atual
+~ ls -la                          # Lista tudo, inclusive ocultos
+~ cd <PASTA>                      # Entra na pasta
+~ cp -r <ORIGEM> <DESTINO>        # Copia
+~ mv <ORIGEM> <DESTINO>           # Move ou renomeia
+~ rm -r <PASTA>                   # Apaga (não há lixeira!)
+~ cat <ARQUIVO>                   # Mostra o arquivo
+~ less <ARQUIVO>                  # Lê por páginas (Q sai)
+~ tail -f <ARQUIVO>               # Acompanha um log ao vivo
 ~ chmod +x script.sh              # Tornar executável
 ~ chmod 640 arq                   # dono rw, grupo r, outros nada (r=4 w=2 x=1)
 ~ chown usuario:grupo arq         # Trocar dono
-~ ps aux; top; kill <PID>         # Processos (kill -9 só em último caso)
+~ ps aux                          # Lista os processos
+~ top                             # Processos em tempo real
+~ kill <PID>                      # Encerra (kill -9 só em último caso)
 ~ sudo apt update && sudo apt install <PACOTE>
-~ export API_URL=http://...; echo $PATH
-~ ssh-keygen -t ed25519; ssh usuario@host; scp arq usuario@host:/tmp
-~ cmd > out.txt 2>&1; cmd >> out.txt; cmd1 | cmd2
+~ export API_URL=<URL>            # Define variável de ambiente
+~ echo $PATH                      # Mostra o valor
+~ ssh-keygen -t ed25519           # Cria um par de chaves
+~ ssh <USUARIO>@<HOST>            # Conecta
+~ scp <ARQUIVO> <USUARIO>@<HOST>:/tmp   # Copia para o servidor
+~ <COMANDO> > out.txt 2>&1        # Saída e erros no arquivo (sobrescreve)
+~ <COMANDO> >> out.txt            # Acrescenta ao arquivo
+~ <COMANDO_1> | <COMANDO_2>       # Passa a saída adiante
 ```
 
-<h3 align="center"> Bash Scripting & Editores </h3>
+### Bash Scripting & Editores
 
 ```bash
 🔴🟡🟢
 #!/usr/bin/env bash
-set -euo pipefail                  # Para no primeiro erro
+set -euo pipefail    # para no primeiro erro
 
 if [[ -f "$1" ]]; then echo "existe"; else echo "não existe"; fi
 for f in *.json; do cp "$f" backup/; done
+```
 
+```bash
+🔴🟡🟢
 ~ grep -rn "erro" .                # Buscar texto
 ~ sed 's/velho/novo/g' arq         # Substituir
 ~ awk -F, '{print $1}' dados.csv   # Primeira coluna
 ~ crontab -e                       # 0 2 * * * /caminho/backup.sh  (todo dia às 2h)
 ~ vim arq                          # i edita, Esc, :wq salva, :q! sai sem salvar
-~ Get-ChildItem; Get-Content arq; $env:PATH    # PowerShell
 ```
 
-<h3 align="center"> Fundamentos de Redes </h3>
+PowerShell:
+
+```powershell
+🔴🟡🟢
+~ Get-ChildItem                    # Lista arquivos
+~ Get-Content <ARQUIVO>            # Mostra o arquivo
+~ $env:PATH                        # Mostra a variável
+```
+
+### Fundamentos de Redes
+
+- OSI: Física, Enlace, Rede, Transporte, Sessão, Apresentação, Aplicação
+- TCP/IP: Enlace, Internet (IP), Transporte (TCP/UDP), Aplicação (HTTP, DNS)
+- TCP = confiável e ordenado | UDP = rápido, sem garantia
+- Portas: 22 SSH · 53 DNS · 80 HTTP · 443 HTTPS · 3306 MySQL · 5432 Postgres · 6379 Redis
+- DNS: A (IPv4) · AAAA (IPv6) · CNAME (apelido) · MX (e-mail) · TXT
+- TLS = criptografa e prova a identidade do servidor (certificado)
+- Proxy atua pelo cliente; proxy reverso atua pelo servidor
+- Firewall/ACL = regras de quem entra e sai
 
 ```bash
 🔴🟡🟢
-OSI: Física, Enlace, Rede, Transporte, Sessão, Apresentação, Aplicação
-TCP/IP: Enlace, Internet (IP), Transporte (TCP/UDP), Aplicação (HTTP, DNS)
-TCP = confiável e ordenado | UDP = rápido, sem garantia
-Portas: 22 SSH · 53 DNS · 80 HTTP · 443 HTTPS · 3306 MySQL · 5432 Postgres · 6379 Redis
-DNS: A (IPv4) · AAAA (IPv6) · CNAME (apelido) · MX (e-mail) · TXT
-TLS = criptografa e prova a identidade do servidor (certificado)
-Proxy atua pelo cliente; proxy reverso atua pelo servidor
-Firewall/ACL = regras de quem entra e sai
-
-~ ping host; nslookup host; curl -I https://site.com; ss -tulpn
+~ ping <HOST>                     # Testa se responde
+~ nslookup <HOST>                 # Consulta o DNS
+~ curl -I <URL>                   # Mostra só os cabeçalhos HTTP
+~ ss -tulpn                       # Portas abertas na máquina
 ```
 
----
-
-<h3 align="center"> 🛠️ Projetos </h3>
+## Projetos
 
 - **Prático:** CLI em Python para registrar, listar, filtrar e resumir despesas por mês/categoria; persistência em JSON/CSV; script Bash de backup; README e GitHub.
 - **Integrador:** Expense Tracker (roadmap.sh, Backend Projects).
+
+## Progresso
+
+Semana 50/2026 a 8/2027. Livro: Entendendo Algoritmos.
+
+✅ estudado, 📍 estou aqui, ⬜ a estudar.
+
+| ✔ | Semana | Assunto | Inglês |
+|---|--------|---------|--------|
+| ✅ | 50/2026 | Setup de Ambiente & Git | CIMV 1 |
+| ✅ | 51/2026 | Lógica, Variáveis & Tipos | CIMV 2 |
+| 📍 | 52/2026 | Controle de Fluxo & Repetição | CIMV 3 |
+| ⬜ | 1/2027 | Estruturas de Dados Embutidas | |
+| ⬜ | 2/2027 | Funções, Escopo & Comprehensions | CIMV 4 |
+| ⬜ | 3/2027 | Arquivos, Exceções & Módulos | |
+| ⬜ | 4/2027 | Linux & Linha de Comando | CIMV 5 |
+| ⬜ | 5/2027 | Bash Scripting & Editores | |
+| ⬜ | 6/2027 | Fundamentos de Redes | CIMV 6 |
+| ⬜ | 7–8/2027 | Projeto: Expense Tracker | |

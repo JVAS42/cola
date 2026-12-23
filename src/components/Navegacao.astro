@@ -4,7 +4,7 @@ import { listarGuias, listarPrompts, RAIZ } from '@/lib/site';
 const aqui = Astro.url.pathname;
 const secoes = [
   { titulo: 'Ferramentas', itens: await listarGuias() },
-  { titulo: 'Prompts', itens: (await listarPrompts()).map((p) => ({ ...p, cartoes: [] })) },
+  { titulo: 'Prompts', itens: (await listarPrompts()).map((p) => ({ ...p, cartoes: [], imagem: undefined })) },
 ];
 ---
 
@@ -17,6 +17,7 @@ const secoes = [
         {itens.map((item) => (
           <li>
             <a href={item.url} class="item" aria-current={aqui === item.url ? 'page' : undefined}>
+              {item.imagem && <img src={item.imagem} alt="" width="20" height="20" />}
               {item.titulo}
             </a>
             {aqui === item.url && item.cartoes.length > 1 && (
@@ -47,6 +48,9 @@ const secoes = [
     transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
   }
   .item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     padding: 6px 10px;
     border-left: 2px solid transparent;
   }

@@ -1,8 +1,13 @@
-<h1 align="center"> Guia de Comandos Python: venv, pip e requirements.txt 🐍 </h1>
+---
+titulo: "venv, pip e requirements.txt"
+descricao: "Ambientes virtuais e pacotes do Python."
+categoria: Python
+ordem: 30
+---
 
-<h2 align="center"> 🔹 venv - Ambientes Virtuais </h2> 
-<p align="center"> Cria ambientes isolados para diferentes projetos Python. </p> 
-<h3 align="center"> Criar e Ativar Ambiente Virtual </h3>
+## venv: ambientes virtuais
+
+### Criar e Ativar Ambiente Virtual
 
 ```bash
 🔴🟡🟢
@@ -11,16 +16,16 @@
 ~ source venv/bin/activate    # Ativa o ambiente (Linux/Mac)
 ```
 
-<h3 align="center"> Desativar Ambiente </h3>
+### Desativar Ambiente
 
 ```bash
 🔴🟡🟢
 ~ deactivate                  # Desativa o ambiente virtual
 ```
 
-<h2 align="center"> 🔹 pip - Gerenciador de Pacotes </h2> 
-<p align="center"> Instalar, atualizar e remover pacotes Python. </p> 
-<h3 align="center"> Instalar Pacotes </h3>
+## pip: gerenciador de pacotes
+
+### Instalar Pacotes
 
 ```bash
 🔴🟡🟢
@@ -28,37 +33,39 @@
 ~ pip install --upgrade pip   # Atualiza o pip
 ```
 
-<h3 align="center"> Desinstalar Pacotes </h3>
+### Desinstalar Pacotes
 
 ```bash
 🔴🟡🟢
 ~ pip uninstall <PACOTE>      # Remove o pacote
 ```
 
-<h3 align="center"> Listar Pacotes Instalados </h3>
+### Listar Pacotes Instalados
 
 ```bash
 🔴🟡🟢
 ~ pip freeze                  # Mostra todos os pacotes instalados
 ```
 
-<h2 align="center"> 🔹 requirements.txt - Gerenciamento de Dependências </h2> 
-<p align="center"> Cria e instala listas de pacotes para replicar o ambiente. </p> 
-<h3 align="center"> Criar requirements.txt </h3>
+## requirements.txt: dependências
+
+### Criar requirements.txt
 
 ```bash
 🔴🟡🟢
 ~ pip freeze > requirements.txt    # Cria o arquivo com todos os pacotes instalados
 ```
 
-<h3 align="center"> Instalar a partir do requirements.txt </h3>
+### Instalar a partir do requirements.txt
 
 ```bash
 🔴🟡🟢
 ~ pip install -r requirements.txt  # Instala todos os pacotes listados no arquivo
 ```
 
-<h2 align="center"> 💡 Dicas Extras </h2>
+## Dicas extras
+
+### Versões e caminhos
 
 ```bash
 🔴🟡🟢
@@ -67,4 +74,3 @@
 ~ where python                # Mostra o caminho do Python (Windows)
 ~ which python                # Mostra o caminho do Python (Linux/Mac)
 ```
-

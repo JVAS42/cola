@@ -13,7 +13,7 @@ ordem: 10
 ~ git add . || ~ git add <NOME_ARQUIVO> # Adicionar todos os arquivos modificados OU Adicionar o arquivo modificado
 ~ git branch -M main
 ~ git remote add origin <HTTPS> || ~ git remote add origin <SSH>
-~ git push -u origin main echo "Olá, Mundo!"
+~ git push -u origin main # Primeiro envio: vincula a branch ao remoto
 ```
 
 ### Clonar um Repositório

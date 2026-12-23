@@ -1,8 +1,11 @@
-<h1 align="center"> Guia de Comandos Git e GitHub (^._.^) </h1>
+---
+titulo: "Git e GitHub"
+descricao: "Commits, branches, histórico e entregas."
+categoria: Ferramentas
+ordem: 10
+## Comandos Básicos
 
-<h2 align="center"> Comandos Básicos </h2>
-
-<h3 align="center"> Sincronizar Repositórios (Local e Remoto) </h3>
+### Sincronizar Repositórios (Local e Remoto)
 
 ```bash
 🔴🟡🟢
@@ -13,14 +16,14 @@
 ~ git push -u origin main echo "Olá, Mundo!"
 ```
 
-<h3 align="center"> Clonar um Repositório </h3>
+### Clonar um Repositório
 
 ```bash
 🔴🟡🟢
 ~ git clone <HTTPS> || ~ git clone <SSH> 
 ```
 
-<h3 align="center"> Realizar um commit </h3>
+### Realizar um commit
 
 ```bash
 🔴🟡🟢
@@ -31,7 +34,7 @@
 ~ git push origin main
 ```
 
-<h3 align="center"> Baixar commit(s) </h3>
+### Baixar commit(s)
 
 ```bash
 🔴🟡🟢
@@ -39,13 +42,10 @@
 ~ git log # (OPCIONAL) Mostra o histórico de commmits
 ```
 
----
+## Conta
 
-<h2 align="center"> Remover usuário do Git </h2>
+### Trocar de conta no Windows (HTTPS)
 
-<h3 align="center"> Windows </h3>
-
-### Passo a passo para trocar de conta (HTTPS no Windows)
 1. Apagar credenciais salvas
 2. Abra o `Gerenciador de Credenciais` do Windows.
 3. Vá em `Credenciais do Windows`.
@@ -57,13 +57,12 @@
 ~ git config --global user.name "SeuNovoNome"
 ~ git config --global user.email "seuemail@novo.com"
 ```
+
 6. Agora, quando você fizer `git pull` OU `git push` o Git vai pedir usuário e senha
 
----
+## Comandos Avançados
 
-<h2 align="center"> Comandos Avançados </h2>
-
-<h3 align="center"> Criando e atualizando Branchs </h3>
+### Criando e atualizando Branchs
 
 ```bash
 🔴🟡🟢
@@ -75,23 +74,21 @@
 ~ git release main # Atualiza a branch com versão mais atualizada da `main`
 ```
 
-<h3 align="center"> Excluir uma branch </h3>
+### Excluir uma branch
 
 ```bash
 🔴🟡🟢
 ~ git branch -d <NOME_BRANCH> # Excluir uma branch
 ```
 
-<h3 align="center"> Unir Branchs </h3>
+### Unir Branchs
 
 ```bash
 🔴🟡🟢
 ~ git merge <NOME_BRANCH> # Unir a nova branch com a main
 ```
 
-<h3 align="center"> Histórico de commits </h3>
-
-<p align="center"> LOG </p>
+### Histórico de commits (log)
 
 ```bash
 🔴🟡🟢
@@ -104,7 +101,7 @@
 
 - SAIR DO LOG: tecla `Q`
 
-<p align="center"> DIFF </p>
+### Diferenças (diff)
 
 ```bash
 🔴🟡🟢
@@ -115,9 +112,7 @@
 ~ git log --help 
 ```
 
-<h3 align="center"> Versões </h3>
-
-<p align="center"> STASH </p>
+### Guardar mudanças (stash)
 
 ```bash
 🔴🟡🟢
@@ -128,14 +123,14 @@
 ~ git stash push -m "<MENSAGEM>" # Lista commits
 ```
 
-<p align="center"> RESTORE </p>
+### Restaurar arquivos (restore)
 
 ```bash
 🔴🟡🟢
 ~ git restore . || ~ git restore <NOME_ARQUIVO> # Restaurar código
 ```
 
-<h3 align="center"> Gerando entregas </h3>
+### Gerando entregas
 
 ```bash
 🔴🟡🟢
@@ -145,4 +140,3 @@
 
 ~ git push origin --tags || ~ git push origin --tags # Subir uma tag
 ```
-

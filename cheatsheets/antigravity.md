@@ -381,3 +381,20 @@ Adicione um filtro por data na lista de pedidos.
 - Se ele errar duas vezes no mesmo ponto, use `/clear` e escreva um pedido melhor.
 - Leia as mudanças com `/diff` antes de fazer commit.
 - Não cole senhas nem chaves na conversa.
+
+## Links oficiais
+
+### Documentação
+
+Em inglês.
+
+- [Início rápido](https://antigravity.google/docs/getting-started)
+- [Login](https://antigravity.google/docs/install)
+- [Problemas na linha de comando](https://antigravity.google/docs/cli/troubleshooting)
+- [Comandos da sessão e do terminal](https://antigravity.google/docs/cli/reference)
+- [Atalhos](https://antigravity.google/docs/cheatsheet)
+- [Modelos](https://antigravity.google/docs/models)
+- [Skills](https://antigravity.google/docs/skills)
+- [Pacotes de Skills](https://antigravity.google/docs/plugins)
+- [Boas práticas](https://antigravity.google/docs/cli/best-practices)
+- [Vindo do Claude Code](https://antigravity.google/docs/migration/claude-code)

@@ -263,3 +263,62 @@ Use quando a tarefa mexe em vários arquivos.
 ~ /plan adicione login com o Google, sem mudar o atual    # 2. Planejar
 ~ implemente o plano, rode os testes e corrija as falhas  # 3. Implementar
 ```
+
+## Skills
+
+### Antes de instalar uma Skill
+
+Uma Skill é uma pasta com um arquivo `SKILL.md`, que ensina o Antigravity a fazer uma tarefa. O formato é o mesmo do Claude Code.
+
+- Instale só de quem você confia: uma Skill pode rodar comandos no seu computador.
+- Abra no GitHub o `SKILL.md` e a pasta `scripts/`, se houver, e leia antes.
+- O repositório tem um arquivo `plugin.json`? Instale pelo Antigravity. Se não tem, copie a pasta da Skill.
+- Para começar, use as [Skills da Anthropic](https://github.com/anthropics/skills). Elas não têm `plugin.json`, então copie a pasta.
+
+### Instalar Skills pelo Antigravity
+
+No terminal, fora da sessão. Um repositório que segue esse formato é o [obra/superpowers](https://github.com/obra/superpowers).
+
+```bash
+~ agy plugin install https://github.com/<DONO>/<REPOSITORIO>   # 1. Baixa e instala do GitHub
+~ agy plugin list                                              # 2. Confere o que foi instalado
+```
+
+Se aparecer `could not detect plugin structure`, o repositório não tem `plugin.json`: copie a pasta da Skill.
+
+### Copiar uma Skill no Windows
+
+No PowerShell, com o Git instalado. O exemplo usa a Skill `webapp-testing`.
+
+```powershell
+~ git clone --depth 1 https://github.com/anthropics/skills.git skills-temp               # 1. Baixa o repositório
+~ mkdir -Force "$HOME\.gemini\config\skills"                                             # 2. Cria a pasta das Skills
+~ Copy-Item -Recurse skills-temp\skills\webapp-testing "$HOME\.gemini\config\skills\"    # 3. Copia a Skill
+~ Remove-Item -Recurse -Force skills-temp                                                # 4. Apaga o que foi baixado
+```
+
+Para valer só em um projeto, copie para `.agents\skills\` na raiz dele.
+
+### Copiar uma Skill no macOS, Linux ou WSL
+
+```bash
+~ git clone --depth 1 https://github.com/anthropics/skills.git skills-temp   # 1. Baixa o repositório
+~ mkdir -p ~/.gemini/config/skills                                           # 2. Cria a pasta das Skills
+~ cp -r skills-temp/skills/webapp-testing ~/.gemini/config/skills/           # 3. Copia a Skill
+~ rm -rf skills-temp                                                         # 4. Apaga o que foi baixado
+```
+
+Para valer só em um projeto, copie para `.agents/skills/` na raiz dele.
+
+### Usar e remover Skills
+
+O Antigravity usa a Skill sozinho quando o pedido combina com ela. Para chamar direto, digite `/` e o nome da pasta.
+
+```text
+~ /skills                                          # Lista as Skills instaladas
+~ /webapp-testing teste o login em localhost:3000  # Chama uma Skill
+~ /skills reload                                   # Procura de novo, se ela não aparecer
+~ /plugin uninstall <PACOTE>                       # Remove um pacote
+```
+
+Para remover uma Skill copiada, apague a pasta dela.

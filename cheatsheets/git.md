@@ -67,7 +67,8 @@ ordem: 10
 ```bash
 🔴🟡🟢
 ~ git branch <NOME_BRANCH> # Cria a branch
-~ git chekout <NOME_BRANCH> # Alterar para a branch || ~ git switch -c <NOME_BRANCH> # Cria e altera para a branch
+~ git checkout <NOME_BRANCH> # Alterar para a branch
+~ git switch -c <NOME_BRANCH> # Cria e altera para a branch
 
 ~ git push origin <NOME_BRANCH> # Subir alterações dessa branch
 

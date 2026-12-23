@@ -121,7 +121,7 @@ ordem: 10
 ~ git stash pop # Recupera o último estado e o remove da lista
 ~ git stash list # Lista estados
 ~ git stash clear # Limpa estado
-~ git stash push -m "<MENSAGEM>" # Lista commits
+~ git stash push -m "<MENSAGEM>" # Guarda estado com uma mensagem
 ```
 
 ### Restaurar arquivos (restore)

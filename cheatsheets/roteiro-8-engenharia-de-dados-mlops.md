@@ -1,25 +1,13 @@
-<h1 align="center"> Módulo 8 · Engenharia de Dados & MLOps 🔄 </h1>
-
-<p align="center"> <a href="../README.md">⬅ Índice</a> · 📅 Semana 23/2029 a 34/2029 · 📚 Projetando Sistemas de Machine Learning </p>
-
-✅ estudado · 📍 estou aqui · ⬜ a estudar
-
-| ✔ | Semana | Assunto | Inglês |
-|---|--------|---------|--------|
-| ⬜ | 23/2029 | Data Warehouse & Modelagem Dimensional | TOEFL |
-| ⬜ | 24/2029 | Airflow & dbt | TOEFL |
-| ⬜ | 25–26/2029 | Spark & Hadoop | TOEFL |
-| ⬜ | 27/2029 | Streaming & Mensageria | TOEFL |
-| ⬜ | 28/2029 | MLOps: Ciclo de Vida & Rastreamento | TOEFL |
-| ⬜ | 29/2029 | Deploy & CI/CD para ML | TOEFL |
-| ⬜ | 30/2029 | Monitoramento de Modelos | TOEFL |
-| ⬜ | 31–34/2029 | Projeto: MLOps Zoomcamp | TOEFL |
-
+---
+titulo: "Módulo 8: Engenharia de Dados e MLOps"
+descricao: "Airflow, Spark, Kafka, MLflow e deploy de modelos."
+categoria: Roteiro de estudos
+ordem: 108
 ---
 
-<h2 align="center"> Parte 1: Engenharia de Dados </h2>
+## Parte 1: Engenharia de Dados
 
-<h3 align="center"> Data Warehouse & Modelagem Dimensional </h3>
+### Data Warehouse & Modelagem Dimensional
 
 ```sql
 🔴🟡🟢
@@ -34,7 +22,7 @@ JOIN dim_produto p USING (produto_id)
 GROUP BY d.mes, p.categoria;
 ```
 
-<h3 align="center"> Orquestração: Airflow & dbt </h3>
+### Orquestração: Airflow & dbt
 
 ```python
 🔴🟡🟢
@@ -54,7 +42,7 @@ pipeline()
 # dbt run · dbt test (unique, not_null, relationships) · dbt build
 ```
 
-<h3 align="center"> Big Data: Spark & Hadoop </h3>
+### Big Data: Spark & Hadoop
 
 ```python
 🔴🟡🟢
@@ -69,21 +57,18 @@ df = spark.read.parquet("vendas/")
 # Shuffle é caro; evite collect() em dado grande
 ```
 
-<h3 align="center"> Streaming & Mensageria </h3>
+### Streaming & Mensageria
 
-```bash
-🔴🟡🟢
-Fila (SQS, RabbitMQ): mensagem consumida sai
-Log (Kafka): fica guardada; cada consumidor tem seu offset e pode reler
-SNS: publica para vários
-Kafka: tópico > partições (ordem só dentro da partição) · consumer group divide
-Entrega: no máximo 1x · pelo menos 1x (comum: consumidor idempotente) · exatamente 1x
-DLQ: fila das mensagens que falharam
-```
+- Fila (SQS, RabbitMQ): mensagem consumida sai
+- Log (Kafka): fica guardada; cada consumidor tem seu offset e pode reler
+- SNS: publica para vários
+- Kafka: tópico > partições (ordem só dentro da partição) · consumer group divide
+- Entrega: no máximo 1x · pelo menos 1x (comum: consumidor idempotente) · exatamente 1x
+- DLQ: fila das mensagens que falharam
 
-<h2 align="center"> Parte 2: MLOps </h2>
+## Parte 2: MLOps
 
-<h3 align="center"> Ciclo de Vida & Rastreamento </h3>
+### Ciclo de Vida & Rastreamento
 
 ```python
 🔴🟡🟢
@@ -99,33 +84,42 @@ with mlflow.start_run():
 # Maturidade: manual -> pipeline automatizado -> CI/CD/CT
 ```
 
-<h3 align="center"> Deploy & CI/CD para ML </h3>
+### Deploy & CI/CD para ML
 
-```bash
-🔴🟡🟢
-Batch: prevê em lote e grava · Online: API responde na hora
-Serving: FastAPI, BentoML, SageMaker
-Canary: pequena parte do tráfego · Shadow: roda em paralelo sem responder
-CI testa código e dados · CD publica · CT retreina
-Carregue o modelo uma vez, na subida; versione modelo junto com o código
-Tenha rollback; não carregue pickle de origem desconhecida (executa código)
-```
+- Batch: prevê em lote e grava · Online: API responde na hora
+- Serving: FastAPI, BentoML, SageMaker
+- Canary: pequena parte do tráfego · Shadow: roda em paralelo sem responder
+- CI testa código e dados · CD publica · CT retreina
+- Carregue o modelo uma vez, na subida; versione modelo junto com o código
+- Tenha rollback; não carregue pickle de origem desconhecida (executa código)
 
-<h3 align="center"> Monitoramento de Modelos </h3>
+### Monitoramento de Modelos
 
-```bash
-🔴🟡🟢
-Data drift: a entrada mudou · Concept drift: a relação entrada->saída mudou
-Detectar: PSI (> 0,2 costuma indicar mudança forte), teste KS, métricas com rótulo
-Monitore: latência, erros, distribuição das previsões, métrica de negócio
-Retreino: por agenda ou por gatilho, sempre validando antes de publicar
-Feature store: mesma feature no treino e na produção (evita skew)
-LLM: custo, latência, feedback, alucinação
-```
+- Data drift: a entrada mudou · Concept drift: a relação entrada->saída mudou
+- Detectar: PSI (> 0,2 costuma indicar mudança forte), teste KS, métricas com rótulo
+- Monitore: latência, erros, distribuição das previsões, métrica de negócio
+- Retreino: por agenda ou por gatilho, sempre validando antes de publicar
+- Feature store: mesma feature no treino e na produção (evita skew)
+- LLM: custo, latência, feedback, alucinação
 
----
-
-<h3 align="center"> 🛠️ Projetos </h3>
+## Projetos
 
 - **Prático:** ingestão e orquestração de dados, rastreamento de experimentos e registry (MLflow), deploy do modelo, CI/CD, monitoramento de drift com dashboards e IaC.
 - **Integrador:** projeto final do MLOps Zoomcamp (DataTalks.Club).
+
+## Progresso
+
+Semana 23/2029 a 34/2029. Livro: Projetando Sistemas de Machine Learning.
+
+✅ estudado, 📍 estou aqui, ⬜ a estudar.
+
+| ✔ | Semana | Assunto | Inglês |
+|---|--------|---------|--------|
+| ⬜ | 23/2029 | Data Warehouse & Modelagem Dimensional | TOEFL |
+| ⬜ | 24/2029 | Airflow & dbt | TOEFL |
+| ⬜ | 25–26/2029 | Spark & Hadoop | TOEFL |
+| ⬜ | 27/2029 | Streaming & Mensageria | TOEFL |
+| ⬜ | 28/2029 | MLOps: Ciclo de Vida & Rastreamento | TOEFL |
+| ⬜ | 29/2029 | Deploy & CI/CD para ML | TOEFL |
+| ⬜ | 30/2029 | Monitoramento de Modelos | TOEFL |
+| ⬜ | 31–34/2029 | Projeto: MLOps Zoomcamp | TOEFL |
